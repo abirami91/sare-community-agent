@@ -1,0 +1,32 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# SQLite databases and backups
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite3
+
+# Audio and generated outputs
+Sare_voice.wav
+test_audio/
+evaluation_output/
+
+# Local models
+models/
+
+# Editor / OS
+.vscode/
+.DS_Store

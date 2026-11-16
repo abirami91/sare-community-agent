@@ -1,0 +1,43 @@
+# Codex Task — SARE Resident UI Refinement (Speak or Type → Review → Register → Track)
+
+## Context and goal
+We have a working local SARE Community Complaint Agent. The current FastAPI resident UI (`app/static/`, served by `GET /`) works but has too many technical fields. Residents should be able to report a complaint quickly in their preferred language, using **direct microphone recording or text**, review/correct results, register deliberately, and track their complaint. Give the page a warm, polished, **SARE Homes community** appearance.
+
+**This is a focused UI and integration task, not an AI-model upgrade.** Preserve our existing Faster-Whisper STT, IndicTrans2 translation, human verification, SQLite data, API endpoints, follow-up worker, and bilingual notification event behavior. No new models, hosted services, paid APIs, automatic outbound messages, deployments, or scheduler activation.
+
+## First inspect before changing anything
+Read `app/main.py`, `app/speech.py`, `app/translation.py`, `app/database.py`, `app/static/` (HTML/CSS/JS/assets), and the relevant tests. Identify the existing `/complaint-intake/voice`, `/complaint-intake/typed`, draft update/confirm and complaint lookup contracts. Preserve backward compatibility. Work incrementally and show changed files at the end.
+
+## Desired resident-facing flow
+1. **Welcome screen:** Attractive mobile-first branding: "SARE Homes" / "Report a community issue". Main options are **Speak** and **Type**, equally accessible. Language selection includes English, Tamil, Hindi, Malayalam, Telugu, Kannada, and Other, with support for native script, Romanized and code-mixed input. Do not suggest that all styles are automatically translatable: display when resident-reviewed English is needed.
+2. **Speak:** Tap **Start recording**; browser asks for microphone consent, visibly shows recording state and elapsed time; tap **Stop**; review/play back audio, **Retry** or **Use recording**. Use browser `getUserMedia` + `MediaRecorder`, pass the captured audio to the existing voice intake endpoint. Check its supported MIME/container/codec handling before implementing (e.g. browser WebM/Opus vs server decode); choose supported formats via `MediaRecorder.isTypeSupported` and ensure backend compatibility without a risky conversion assumption. The UI must handle denial, no microphone, unsupported browser, timeout/size limits, STT failure, and offer **Type instead**. No automatic registration from speech. Do not store recordings persistently.
+3. **Type:** One prominent complaint text area. The resident can enter text in any of the listed input languages/styles. Make space for on-screen mobile keyboards and long scripts. Do not force uploads or multiple redundant text boxes.
+4. **Minimal details:** Ask only the essential location/block (simple choices with "Other" or editable value) and a simple resident-friendly issue category selector (including Other). Hide/internalize `owner=MAINTENANCE_TEAM`; don't ask the resident to enter technical fields. Existing backend requires `issue`, `block`, `category`: map them transparently and deterministically from a short chosen issue/category or resident-confirmed description. **Do not pretend to have reliable AI extraction that is not implemented**. For unclear issue/category, ask for a short confirmation instead of inventing facts. Treat urgent/safety issues with a clear immediate human/emergency guidance path, not routine follow-up.
+5. **Review:** Show original entered text or editable transcription; for speech, require the resident to explicitly review/correct imperfect transcription **before preparing** the English draft. Show editable English draft and key location/category details, with one clear path to **Confirm and register**. Respect existing draft correction/confirmation API; avoid accidentally creating multiple drafts or registering without review. For Romanized/code-mixed/Other and failed translation, request manual English description with clear language; never silently fabricate one. Translation may take time on first use; show progress and helpful errors. Clearly distinguish "draft" from "registered".
+6. **Success:** After confirmed registration, show the complaint ID, English summary, and a clear **Track complaint** action. Do not claim an SMS/WhatsApp/call has been sent. If backend supplies Tamil notifications, don't confuse locally queued previews with delivered notifications.
+7. **Track:** Separate straightforward lookup by complaint ID and clear display of status, location and description. Handle invalid/not-found IDs, and don't expose internal data unnecessarily. **Important: Current unauthenticated ID-based lookup is only acceptable for local development; prominently note that authentication/access controls are required before public deployment.** Do not implement auth as a surprise expansion in this task.
+
+## Visual design / SARE Homes image
+- Create a modern, welcoming, high-quality **responsive UI** with thoughtful typography, balanced spacing, accessible contrast, large touch targets, useful feedback states, clear primary actions, and good desktop/mobile layouts. Use accessible semantic HTML, labels, focus indicators, and keyboard navigation.
+- Ideally use a **real, user-provided and permitted photo of SARE Homes** as a small hero/banner or background accent with an overlay so text stays readable. **Do not invent a photo or use an unrelated building presented as SARE Homes.** First check whether an appropriate user-provided SARE Homes image already exists in the repository. If not, implement a tasteful CSS-only branded hero and an obvious optional asset placeholder documented as e.g. `app/static/assets/sare-homes.jpg`; request a real photo from the user later. Do not fetch random images, hotlink third-party content, or add licensing/privacy risks.
+- Keep a simple local-first stack (existing HTML/CSS/vanilla JS if already present). Avoid a new frontend framework or build system unless clearly essential; prefer no dependencies.
+- Keep resident-facing copy friendly and concise. Ensure multilingual complaint input; UI localization can be incremental, but avoid claiming the full UI is localized if it is not.
+
+## Engineering and testing safeguards
+- Existing endpoints, SQLite records and schema behavior must remain intact; don't reset or overwrite `complaints.db`.
+- The resident's corrected transcript and explicitly reviewed English draft must remain available for review before confirmation.
+- The voice endpoint presently takes metadata/query parameters and a raw upload; check its exact accepted request format before wiring `fetch`.
+- Carefully handle asynchronous operation states, button disabling while requests are in flight, double-click/idempotency concerns, API error presentation, and avoid misleading success states.
+- Never load/download models just to run automated tests. Mock STT/translation where appropriate. No real audio/mic or network requirements for CI tests.
+- Add focused tests for at least: typed submission flow, voice integration/request format (with mocked browser functions or tested request construction where feasible), transcript correction, English draft review, confirmation once, status lookup, error states, language mapping, and browser UI asset served. Test any server-side changes separately.
+- Run focused tests, and provide the user the complete suite command: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q`. The Codex sandbox may hang on TestClient/AnyIO; report honestly rather than marking unrun tests as passed. The known full-suite failure about `transformers` imported earlier in `sys.modules` may need an isolated subprocess test; avoid unrelated production changes.
+- Include manual instructions to verify the UI on an isolated DB:
+  ```bash
+  cd ~/Desktop/sare-community-agent
+  SARE_DB_PATH=/tmp/sare-ui-refinement-demo.db ./.venv/bin/uvicorn app.main:app --port 8001
+  ```
+  Then open `http://127.0.0.1:8001/`; test typing, mic capture (on localhost with permission), review, confirm and tracking.
+- Clearly state what remains out of scope: real notification delivery, phone calls, auto-scheduling, authentication/public deployment, guaranteed code-mixed translation accuracy, full UI localization, and replacing AI models.
+
+## Completion report
+Summarize the UX changes, files touched, tests actually run/results, browser/codec support and limitations, any SARE Homes image still needed, and exact local testing steps. Then **stop**. Do not proceed with additional phases; the user will resume code/architecture review separately.

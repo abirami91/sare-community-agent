@@ -1,0 +1,67 @@
+{
+  "dataset_version": "1.0",
+  "purpose": "Evaluation examples only; no resident audio is copied into this file.",
+  "cases": [
+    {
+      "id": "placeholder-ta-native-001",
+      "language": "Tamil",
+      "input_type": "native-script",
+      "input_text": "<replace with a consented, human-verified Tamil complaint>",
+      "ground_truth_status": "NEEDS_HUMAN_REVIEW",
+      "expected": {},
+      "model_outputs": [],
+      "evaluation_results": []
+    },
+    {
+      "id": "placeholder-hi-romanized-001",
+      "language": "Hindi",
+      "input_type": "romanized-code-mixed",
+      "input_text": "<replace with a consented, human-verified Hindi complaint>",
+      "ground_truth_status": "NEEDS_HUMAN_REVIEW",
+      "expected": {},
+      "model_outputs": [],
+      "evaluation_results": []
+    },
+    {
+      "id": "placeholder-ml-native-001",
+      "language": "Malayalam",
+      "input_type": "native-script",
+      "input_text": "<replace with a consented, human-verified Malayalam complaint>",
+      "ground_truth_status": "NEEDS_HUMAN_REVIEW",
+      "expected": {},
+      "model_outputs": [],
+      "evaluation_results": []
+    },
+    {
+      "id": "placeholder-te-romanized-001",
+      "language": "Telugu",
+      "input_type": "romanized-code-mixed",
+      "input_text": "<replace with a consented, human-verified Telugu complaint>",
+      "ground_truth_status": "NEEDS_HUMAN_REVIEW",
+      "expected": {},
+      "model_outputs": [],
+      "evaluation_results": []
+    },
+    {
+      "id": "placeholder-en-text-001",
+      "language": "English",
+      "input_type": "native-script",
+      "input_text": "<replace with a consented, human-verified English complaint>",
+      "ground_truth_status": "NEEDS_HUMAN_REVIEW",
+      "expected": {},
+      "model_outputs": [],
+      "evaluation_results": []
+    },
+    {
+      "id": "sare-voice-unverified-001",
+      "language": "UNKNOWN",
+      "input_type": "voice",
+      "audio_file": "Sare_voice.wav",
+      "reference_transcript_status": "NEEDS_HUMAN_TRANSCRIPTION",
+      "ground_truth_status": "NEEDS_HUMAN_REVIEW",
+      "expected": {},
+      "model_outputs": [],
+      "evaluation_results": []
+    }
+  ]
+}

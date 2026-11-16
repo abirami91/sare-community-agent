@@ -1,0 +1,50 @@
+{
+  "template_version": "1.0",
+  "purpose": "Blank template for consented voice-recording ground truth. Do not replace placeholders with private data in a public repository.",
+  "recording": {
+    "recording_id": "<pseudonymous-id>",
+    "audio_file": "<restricted-storage-reference; do-not-commit-audio>",
+    "consent_confirmed": false,
+    "consent_record_reference": "<restricted-consent-record-id>",
+    "language_or_languages": [],
+    "speech_form": "<native-script | romanized-code-mixed | mixed | unknown>",
+    "reference_transcript": null,
+    "transcript_status": "NEEDS_HUMAN_TRANSCRIPTION",
+    "transcribed_by": null,
+    "reviewed_by": null,
+    "ambiguities_for_human_review": [],
+    "expected_critical_fields": {
+      "location": null,
+      "issue": null,
+      "duration": null
+    },
+    "critical_fields_status": "NEEDS_HUMAN_REVIEW"
+  },
+  "five_language_coverage_checklist": [
+    {
+      "language": "Tamil",
+      "required_speech_form": "native-script or romanized-code-mixed",
+      "recording_id": "<add-consented-recording-id>"
+    },
+    {
+      "language": "Hindi",
+      "required_speech_form": "native-script or romanized-code-mixed",
+      "recording_id": "<add-consented-recording-id>"
+    },
+    {
+      "language": "Malayalam",
+      "required_speech_form": "native-script or romanized-code-mixed",
+      "recording_id": "<add-consented-recording-id>"
+    },
+    {
+      "language": "Telugu",
+      "required_speech_form": "native-script or romanized-code-mixed",
+      "recording_id": "<add-consented-recording-id>"
+    },
+    {
+      "language": "English",
+      "required_speech_form": "native-script or romanized-code-mixed when code-mixed",
+      "recording_id": "<add-consented-recording-id>"
+    }
+  ]
+}

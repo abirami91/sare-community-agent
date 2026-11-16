@@ -1,0 +1,30 @@
+{
+  "purpose": "Copy to restricted local storage and replace only after resident/human verification. Do not commit private references or transcripts.",
+  "tamil": {
+    "reference_transcript": null,
+    "critical_details": {
+      "block": null,
+      "equipment": null,
+      "negation": null,
+      "duration": null
+    }
+  },
+  "tanglish": {
+    "reference_transcript": null,
+    "critical_details": {
+      "block": null,
+      "equipment": null,
+      "negation": null,
+      "duration": null
+    }
+  },
+  "english": {
+    "reference_transcript": null,
+    "critical_details": {
+      "block": null,
+      "equipment": null,
+      "negation": null,
+      "duration": null
+    }
+  }
+}
