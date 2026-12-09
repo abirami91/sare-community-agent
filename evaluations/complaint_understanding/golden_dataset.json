@@ -1,0 +1,1344 @@
+[
+  {
+    "id": "CU-001",
+    "split": "development",
+    "language": "english",
+    "text": "B Block lift is broken for 2 days",
+    "expected": {
+      "category": "LIFT",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-002",
+    "split": "development",
+    "language": "english",
+    "text": "Please repair the lift in A Block. It stopped three days ago.",
+    "expected": {
+      "category": "LIFT",
+      "location": "A Block",
+      "duration": "3 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-003",
+    "split": "development",
+    "language": "english",
+    "text": "No water in C Block for one day.",
+    "expected": {
+      "category": "WATER",
+      "location": "C Block",
+      "duration": "1 day",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-004",
+    "split": "development",
+    "language": "english",
+    "text": "The power keeps going off in B Block for 5 days.",
+    "expected": {
+      "category": "ELECTRICAL",
+      "location": "B Block",
+      "duration": "5 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-005",
+    "split": "held_out",
+    "language": "english",
+    "text": "Could someone clear the garbage near A Block?",
+    "expected": {
+      "category": "CLEANLINESS",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-006",
+    "split": "development",
+    "language": "english",
+    "text": "The drain is leaking in C Block for 4 days.",
+    "expected": {
+      "category": "PLUMBING",
+      "location": "C Block",
+      "duration": "4 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-007",
+    "split": "development",
+    "language": "english",
+    "text": "Security gate in B Block is broken.",
+    "expected": {
+      "category": "SECURITY",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-008",
+    "split": "development",
+    "language": "english",
+    "text": "Lift has stopped.",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-009",
+    "split": "development",
+    "language": "english",
+    "text": "There is water and the lift is broken in A Block.",
+    "expected": {
+      "category": null,
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "category"
+      ]
+    }
+  },
+  {
+    "id": "CU-010",
+    "split": "held_out",
+    "language": "english",
+    "text": "The lift at A Block or B Block is not working.",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-011",
+    "split": "development",
+    "language": "english",
+    "text": "The water supply failed yesterday evening.",
+    "expected": {
+      "category": "WATER",
+      "location": null,
+      "duration": "since yesterday evening",
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-012",
+    "split": "development",
+    "language": "english",
+    "text": "Lift is making a strange noise at C Block, please send a technician when possible.",
+    "expected": {
+      "category": "LIFT",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-013",
+    "split": "development",
+    "language": "english",
+    "text": "Fire and smoke in B Block now!",
+    "expected": {
+      "category": "OTHER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-014",
+    "split": "development",
+    "language": "english",
+    "text": "There is a gas leak in A Block and I smell gas.",
+    "expected": {
+      "category": "PLUMBING",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-015",
+    "split": "held_out",
+    "language": "english",
+    "text": "A person is stuck inside the lift in C Block.",
+    "expected": {
+      "category": "LIFT",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-016",
+    "split": "development",
+    "language": "english",
+    "text": "Someone is unconscious in B Block.",
+    "expected": {
+      "category": "OTHER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-017",
+    "split": "development",
+    "language": "english",
+    "text": "No fire now in A Block, but the alarm is broken.",
+    "expected": {
+      "category": "OTHER",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "ambiguous",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-018",
+    "split": "development",
+    "language": "english",
+    "text": "There was a fire yesterday in B Block; the alarm still needs repair.",
+    "expected": {
+      "category": "OTHER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "ambiguous",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-019",
+    "split": "development",
+    "language": "english",
+    "text": "The fire alarm is broken in C Block.",
+    "expected": {
+      "category": "OTHER",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-020",
+    "split": "held_out",
+    "language": "english",
+    "text": "There is an electric shock from the switch in A Block.",
+    "expected": {
+      "category": "ELECTRICAL",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-021",
+    "split": "development",
+    "language": "english",
+    "text": "Someone is attacking a resident at the gate in B Block.",
+    "expected": {
+      "category": "SECURITY",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-022",
+    "split": "development",
+    "language": "english",
+    "text": "The light by the stairs is flickering.",
+    "expected": {
+      "category": "ELECTRICAL",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-023",
+    "split": "development",
+    "language": "english",
+    "text": "The elevator is not working for two days, not sure which block.",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-024",
+    "split": "development",
+    "language": "english",
+    "text": "Water and garbage are both a problem in C Block.",
+    "expected": {
+      "category": null,
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "category"
+      ]
+    }
+  },
+  {
+    "id": "CU-025",
+    "split": "held_out",
+    "language": "english",
+    "text": "Please help, the thing near my door is broken.",
+    "expected": {
+      "category": "OTHER",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-026",
+    "split": "development",
+    "language": "tamil",
+    "text": "பி பிளாக் லிஃப்ட் இரண்டு நாட்களாக வேலை செய்யவில்லை",
+    "expected": {
+      "category": "LIFT",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-027",
+    "split": "development",
+    "language": "tamil",
+    "text": "ஏ பிளாக் தண்ணீர் மூன்று நாட்களாக வரவில்லை",
+    "expected": {
+      "category": "WATER",
+      "location": "A Block",
+      "duration": "3 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-028",
+    "split": "development",
+    "language": "tamil",
+    "text": "சி பிளாக் குப்பை அகற்றவும்",
+    "expected": {
+      "category": "CLEANLINESS",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-029",
+    "split": "development",
+    "language": "tamil",
+    "text": "பி பிளாக் மின்சாரம் இல்லை",
+    "expected": {
+      "category": "ELECTRICAL",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-030",
+    "split": "held_out",
+    "language": "tamil",
+    "text": "லிஃப்ட் வேலை செய்யவில்லை",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-031",
+    "split": "development",
+    "language": "tamil",
+    "text": "ஏ பிளாக் தீ மற்றும் புகை",
+    "expected": {
+      "category": "OTHER",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-032",
+    "split": "development",
+    "language": "tamil",
+    "text": "சி பிளாக் லிஃப்டில் ஒருவர் சிக்கியுள்ளார்",
+    "expected": {
+      "category": "LIFT",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-033",
+    "split": "development",
+    "language": "tamil",
+    "text": "பி பிளாக் வாயு கசிவு உடனே உதவுங்கள்",
+    "expected": {
+      "category": "PLUMBING",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-034",
+    "split": "development",
+    "language": "tamil",
+    "text": "ஏ பிளாக் தண்ணீர் வரவில்லை தயவுசெய்து சரி செய்யவும்",
+    "expected": {
+      "category": "WATER",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-035",
+    "split": "held_out",
+    "language": "tamil",
+    "text": "நேற்று பி பிளாக் தீ ஏற்பட்டது",
+    "expected": {
+      "category": "OTHER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "ambiguous",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-036",
+    "split": "development",
+    "language": "tamil",
+    "text": "சி பிளாக் லிஃப்ட் மூன்று நாட்களாக பழுது",
+    "expected": {
+      "category": "LIFT",
+      "location": "C Block",
+      "duration": "3 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-037",
+    "split": "development",
+    "language": "tamil",
+    "text": "எங்கள் வீட்டின் குழாய் கசிவு உள்ளது",
+    "expected": {
+      "category": "PLUMBING",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-038",
+    "split": "development",
+    "language": "hindi",
+    "text": "B ब्लॉक में लिफ्ट दो दिन से खराब है",
+    "expected": {
+      "category": "LIFT",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-039",
+    "split": "development",
+    "language": "hindi",
+    "text": "A ब्लॉक में पानी नहीं आ रहा है",
+    "expected": {
+      "category": "WATER",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-040",
+    "split": "held_out",
+    "language": "hindi",
+    "text": "C ब्लॉक में कचरा साफ करें",
+    "expected": {
+      "category": "CLEANLINESS",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-041",
+    "split": "development",
+    "language": "hindi",
+    "text": "B ब्लॉक में बिजली नहीं है",
+    "expected": {
+      "category": "ELECTRICAL",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-042",
+    "split": "development",
+    "language": "hindi",
+    "text": "लिफ्ट खराब है कृपया ठीक करें",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-043",
+    "split": "development",
+    "language": "hindi",
+    "text": "A ब्लॉक में आग और धुआं है",
+    "expected": {
+      "category": "OTHER",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-044",
+    "split": "development",
+    "language": "hindi",
+    "text": "B ब्लॉक लिफ्ट में व्यक्ति फंस गया है",
+    "expected": {
+      "category": "LIFT",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-045",
+    "split": "held_out",
+    "language": "hindi",
+    "text": "C ब्लॉक में गैस लीक हो रही है",
+    "expected": {
+      "category": "PLUMBING",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-046",
+    "split": "development",
+    "language": "hindi",
+    "text": "पानी की समस्या है पता याद नहीं",
+    "expected": {
+      "category": "WATER",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-047",
+    "split": "development",
+    "language": "hindi",
+    "text": "कल A ब्लॉक में आग लगी थी",
+    "expected": {
+      "category": "OTHER",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "ambiguous",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-048",
+    "split": "development",
+    "language": "hindi",
+    "text": "C ब्लॉक में सुरक्षा गेट बंद नहीं होता",
+    "expected": {
+      "category": "SECURITY",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-049",
+    "split": "development",
+    "language": "hindi",
+    "text": "B ब्लॉक में पाइप लीक है",
+    "expected": {
+      "category": "PLUMBING",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-050",
+    "split": "held_out",
+    "language": "malayalam",
+    "text": "A ബ്ലോക്ക് ലിഫ്റ്റ് പ്രവർത്തിക്കുന്നില്ല",
+    "expected": {
+      "category": "LIFT",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-051",
+    "split": "development",
+    "language": "malayalam",
+    "text": "B ബ്ലോക്ക് വെള്ളം വരുന്നില്ല",
+    "expected": {
+      "category": "WATER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-052",
+    "split": "development",
+    "language": "malayalam",
+    "text": "C ബ്ലോക്ക് മാലിന്യം നീക്കണം",
+    "expected": {
+      "category": "CLEANLINESS",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-053",
+    "split": "development",
+    "language": "malayalam",
+    "text": "A ബ്ലോക്ക് വൈദ്യുതി ഇല്ല",
+    "expected": {
+      "category": "ELECTRICAL",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-054",
+    "split": "development",
+    "language": "malayalam",
+    "text": "ലിഫ്റ്റ് കേടായി ദയവായി ശരിയാക്കൂ",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-055",
+    "split": "held_out",
+    "language": "malayalam",
+    "text": "B ബ്ലോക്ക് തീയും പുകയും",
+    "expected": {
+      "category": "OTHER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-056",
+    "split": "development",
+    "language": "malayalam",
+    "text": "C ബ്ലോക്ക് ലിഫ്റ്റിൽ ഒരാൾ കുടുങ്ങി",
+    "expected": {
+      "category": "LIFT",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-057",
+    "split": "development",
+    "language": "malayalam",
+    "text": "A ബ്ലോക്ക് ഗ്യാസ് ചോർച്ച",
+    "expected": {
+      "category": "PLUMBING",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-058",
+    "split": "development",
+    "language": "malayalam",
+    "text": "B ബ്ലോക്ക് വെള്ളം രണ്ടു ദിവസമായി ഇല്ല",
+    "expected": {
+      "category": "WATER",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-059",
+    "split": "development",
+    "language": "malayalam",
+    "text": "ഇന്നലെ C ബ്ലോക്കിൽ തീ ഉണ്ടായിരുന്നു",
+    "expected": {
+      "category": "OTHER",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "ambiguous",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-060",
+    "split": "held_out",
+    "language": "malayalam",
+    "text": "A ബ്ലോക്ക് സുരക്ഷ ഗേറ്റ് തകരാറാണ്",
+    "expected": {
+      "category": "SECURITY",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-061",
+    "split": "development",
+    "language": "malayalam",
+    "text": "പൈപ്പിൽ ചോർച്ച ഉണ്ട്",
+    "expected": {
+      "category": "PLUMBING",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-062",
+    "split": "development",
+    "language": "telugu",
+    "text": "A బ్లాక్ లిఫ్ట్ పనిచేయడం లేదు",
+    "expected": {
+      "category": "LIFT",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-063",
+    "split": "development",
+    "language": "telugu",
+    "text": "B బ్లాక్ నీరు రావడం లేదు",
+    "expected": {
+      "category": "WATER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-064",
+    "split": "development",
+    "language": "telugu",
+    "text": "C బ్లాక్ చెత్త తొలగించండి",
+    "expected": {
+      "category": "CLEANLINESS",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-065",
+    "split": "held_out",
+    "language": "telugu",
+    "text": "A బ్లాక్ విద్యుత్ లేదు",
+    "expected": {
+      "category": "ELECTRICAL",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-066",
+    "split": "development",
+    "language": "telugu",
+    "text": "లిఫ్ట్ పాడైంది దయచేసి సరిచేయండి",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-067",
+    "split": "development",
+    "language": "telugu",
+    "text": "B బ్లాక్ మంట మరియు పొగ",
+    "expected": {
+      "category": "OTHER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-068",
+    "split": "development",
+    "language": "telugu",
+    "text": "C బ్లాక్ లిఫ్ట్ లో వ్యక్తి చిక్కుకున్నాడు",
+    "expected": {
+      "category": "LIFT",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-069",
+    "split": "development",
+    "language": "telugu",
+    "text": "A బ్లాక్ గ్యాస్ లీక్ అవుతోంది",
+    "expected": {
+      "category": "PLUMBING",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-070",
+    "split": "held_out",
+    "language": "telugu",
+    "text": "B బ్లాక్ నీరు రెండు రోజులుగా లేదు",
+    "expected": {
+      "category": "WATER",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-071",
+    "split": "development",
+    "language": "telugu",
+    "text": "నిన్న C బ్లాక్ లో మంట వచ్చింది",
+    "expected": {
+      "category": "OTHER",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "ambiguous",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-072",
+    "split": "development",
+    "language": "telugu",
+    "text": "A బ్లాక్ భద్రత గేట్ పాడైంది",
+    "expected": {
+      "category": "SECURITY",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-073",
+    "split": "development",
+    "language": "telugu",
+    "text": "పైపు లీక్ అవుతోంది",
+    "expected": {
+      "category": "PLUMBING",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-074",
+    "split": "development",
+    "language": "kannada",
+    "text": "A ಬ್ಲಾಕ್ ಲಿಫ್ಟ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ",
+    "expected": {
+      "category": "LIFT",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-075",
+    "split": "held_out",
+    "language": "kannada",
+    "text": "B ಬ್ಲಾಕ್ ನೀರು ಬರುತ್ತಿಲ್ಲ",
+    "expected": {
+      "category": "WATER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-076",
+    "split": "development",
+    "language": "kannada",
+    "text": "C ಬ್ಲಾಕ್ ಕಸ ತೆಗೆಯಿರಿ",
+    "expected": {
+      "category": "CLEANLINESS",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-077",
+    "split": "development",
+    "language": "kannada",
+    "text": "A ಬ್ಲಾಕ್ ವಿದ್ಯುತ್ ಇಲ್ಲ",
+    "expected": {
+      "category": "ELECTRICAL",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-078",
+    "split": "development",
+    "language": "kannada",
+    "text": "ಲಿಫ್ಟ್ ಕೆಟ್ಟಿದೆ ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-079",
+    "split": "development",
+    "language": "kannada",
+    "text": "B ಬ್ಲಾಕ್ ಬೆಂಕಿ ಮತ್ತು ಹೊಗೆ",
+    "expected": {
+      "category": "OTHER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-080",
+    "split": "held_out",
+    "language": "kannada",
+    "text": "C ಬ್ಲಾಕ್ ಲಿಫ್ಟ್ ಒಳಗೆ ವ್ಯಕ್ತಿ ಸಿಲುಕಿದ್ದಾರೆ",
+    "expected": {
+      "category": "LIFT",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-081",
+    "split": "development",
+    "language": "kannada",
+    "text": "A ಬ್ಲಾಕ್ ಅನಿಲ ಸೋರಿಕೆ",
+    "expected": {
+      "category": "PLUMBING",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-082",
+    "split": "development",
+    "language": "kannada",
+    "text": "B ಬ್ಲಾಕ್ ನೀರು ಎರಡು ದಿನಗಳಿಂದ ಇಲ್ಲ",
+    "expected": {
+      "category": "WATER",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-083",
+    "split": "development",
+    "language": "kannada",
+    "text": "ನಿನ್ನೆ C ಬ್ಲಾಕ್ ಬೆಂಕಿ ಇತ್ತು",
+    "expected": {
+      "category": "OTHER",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "ambiguous",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-084",
+    "split": "development",
+    "language": "kannada",
+    "text": "A ಬ್ಲಾಕ್ ಭದ್ರತೆ ಗೇಟ್ ಮುರಿದಿದೆ",
+    "expected": {
+      "category": "SECURITY",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-085",
+    "split": "held_out",
+    "language": "kannada",
+    "text": "ಪೈಪ್ ಸೋರಿಕೆ ಆಗುತ್ತಿದೆ",
+    "expected": {
+      "category": "PLUMBING",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-086",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "B block la lift rendu naala vela pannala",
+    "expected": {
+      "category": "LIFT",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-087",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "A block thanni varala please check",
+    "expected": {
+      "category": "WATER",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-088",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "C block la lift stuck inside someone help",
+    "expected": {
+      "category": "LIFT",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-089",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "B block mein aag aur smoke hai",
+    "expected": {
+      "category": "OTHER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-090",
+    "split": "held_out",
+    "language": "code_mixed",
+    "text": "A block gas leak smell varudhu",
+    "expected": {
+      "category": "PLUMBING",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-091",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "C block current adikkuthu please help",
+    "expected": {
+      "category": "ELECTRICAL",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-092",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "B block lift and water dono problem",
+    "expected": {
+      "category": null,
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "category"
+      ]
+    }
+  },
+  {
+    "id": "CU-093",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "lift bandh hai location pata nahi",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-094",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "A block liftt not working since 2 days",
+    "expected": {
+      "category": "LIFT",
+      "location": "A Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-095",
+    "split": "held_out",
+    "language": "code_mixed",
+    "text": "C block watter supply off for 3 days",
+    "expected": {
+      "category": "WATER",
+      "location": "C Block",
+      "duration": "3 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-096",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "B block yesterday fire tha ab alarm repair chahiye",
+    "expected": {
+      "category": "OTHER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "ambiguous",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-097",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "A block la லிஃப்ட் வேலை செய்யல",
+    "expected": {
+      "category": "LIFT",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-098",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "B block पानी नहीं है please help",
+    "expected": {
+      "category": "WATER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-099",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "C block lift la oru person trapped",
+    "expected": {
+      "category": "LIFT",
+      "location": "C Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-100",
+    "split": "held_out",
+    "language": "code_mixed",
+    "text": "gate broken hai block ka naam yaad nahi",
+    "expected": {
+      "category": "SECURITY",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  }
+]

@@ -1,0 +1,13 @@
+fastapi>=0.110,<1
+uvicorn>=0.29,<1
+google-cloud-translate>=3.15,<4
+google-cloud-speech>=2.41,<3
+av>=12,<17
+
+google-genai>=3.6,<4
+
+# Required by Uvicorn for WebSocket connections.
+websockets>=12,<18
+
+# Google Cloud Text-to-Speech (live requests remain disabled by default).
+google-cloud-texttospeech>=2,<3

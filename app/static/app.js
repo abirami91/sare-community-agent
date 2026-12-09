@@ -1,236 +1,76 @@
 (() => {
-  "use strict";
-
-  const MAX_RECORDING_MS = 295000;
-  const ISSUE_MAP = {
-    WATER: "NO_WATER", LIFT: "LIFT_NOT_WORKING", ELECTRICAL: "ELECTRICAL_ISSUE",
-    PLUMBING: "PLUMBING_ISSUE", CLEANLINESS: "CLEANLINESS_ISSUE", SECURITY: "SECURITY_ISSUE",
+  const $=id=>document.getElementById(id), messages=$('messages'), actions=$('actions');
+  // Predefined interface copy is kept here; complaint text and category IDs remain unchanged.
+  const keys=['welcome','report','track','describe','trackId','trackCode','numeric','categoryAsk','locationAsk','review','category','location','duration','original','missing','confirm','correct','cancel','new','success','status','code','save','correctPrompt','cancelled','choose','badCategory','error','record','stop','transcribing','edit','micUnavailable','voiceUnavailable','privacy','format','send','language','subtitle','hint','sos','emergencyTitle','emergencyText','call','ambiguous','copy','copied','processing'];
+  const rows={
+    english:['Hello! I am your SARE Community Assistant. How can I help you today?','Report a complaint','Track a complaint','Please describe your complaint in your own words.','Enter your complaint ID.','Enter your private access code.','Enter a numeric complaint ID.','What kind of issue is this?','Which block or location is this in?','Please review your complaint.','Category','Location','Duration','Original complaint','Not provided','Confirm','Correct','Cancel','Start new conversation','Your complaint has been registered successfully.','Status','Private access code','Save this code with your ID to track your complaint.','Please enter the complete corrected complaint, including its location and issue.','Your complaint was cancelled.','Please choose Confirm, Correct or Cancel.','Please select one of the categories shown.','Something went wrong. Please check your input and try again.','Record audio','Stop','Transcribing your recording…','Please check and edit the transcript, then send it.','Microphone is unavailable. Please type instead.','Voice transcription is unavailable. Please type instead.','Your recording will be sent to Google Cloud for transcription. Continue?','This browser does not support a compatible recording format. Please type instead.','Send','Language','Here for your community','Automated emergency detection may miss emergencies. Use SOS whenever you need help.','SOS / Emergency','Emergency assistance','If anyone is in immediate danger, move to a safe place if possible. Avoid smoke, flames, electrical wires and leaking gas. Do not use lifts. Call 112 and follow the dispatcher’s instructions. No one has been notified by this app.','Call 112','This may describe an emergency. If danger is current or you are unsure, use the guidance below.','Copy','Copied','Processing…'],
+    tamil:['வணக்கம்! நான் உங்கள் SARE சமூக உதவியாளர். எப்படி உதவலாம்?','புகார் அளிக்க','புகாரைக் கண்காணிக்க','உங்கள் புகாரை உங்கள் சொந்த வார்த்தைகளில் விவரிக்கவும்.','புகார் எண்ணை உள்ளிடவும்.','உங்கள் தனிப்பட்ட அணுகல் குறியீட்டை உள்ளிடவும்.','எண் வடிவிலான புகார் எண்ணை உள்ளிடவும்.','இது எந்த வகையான பிரச்சினை?','எந்த பிளாக் அல்லது இடத்தில் உள்ளது?','உங்கள் புகாரைச் சரிபார்க்கவும்.','வகை','இடம்','காலம்','அசல் புகார்','வழங்கப்படவில்லை','உறுதிப்படுத்து','திருத்து','ரத்துசெய்','புதிய உரையாடல்','உங்கள் புகார் வெற்றிகரமாக பதிவு செய்யப்பட்டது.','நிலை','தனிப்பட்ட அணுகல் குறியீடு','கண்காணிக்க இந்த குறியீட்டையும் எண்ணையும் சேமிக்கவும்.','இடம் மற்றும் பிரச்சினையுடன் முழு திருத்தப்பட்ட புகாரை உள்ளிடவும்.','உங்கள் புகார் ரத்து செய்யப்பட்டது.','உறுதிப்படுத்து, திருத்து அல்லது ரத்துசெய் என்பதைத் தேர்ந்தெடுக்கவும்.','காட்டப்பட்ட வகைகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.','பிழை ஏற்பட்டது. சரிபார்த்து மீண்டும் முயற்சிக்கவும்.','குரல் பதிவு','நிறுத்து','பதிவு உரையாக மாற்றப்படுகிறது…','உரையைச் சரிபார்த்து திருத்தி அனுப்பவும்.','மைக்ரோஃபோன் இல்லை. தட்டச்சு செய்யவும்.','குரல் சேவை இல்லை. தட்டச்சு செய்யவும்.','உரையாக மாற்ற பதிவு Google Cloud க்கு அனுப்பப்படும். தொடரவா?','இந்த உலாவியில் பதிவு வடிவம் ஆதரிக்கப்படவில்லை. தட்டச்சு செய்யவும்.','அனுப்பு','மொழி','உங்கள் சமூகத்திற்காக','தானியங்கி அவசர கண்டறிதல் தவறவிடலாம். உதவிக்கு SOS பயன்படுத்தவும்.','SOS / அவசரம்','அவசர உதவி','உடனடி ஆபத்து இருந்தால் முடிந்தால் பாதுகாப்பான இடத்திற்குச் செல்லவும். புகை, தீ, மின்கம்பிகள் மற்றும் வாயு கசிவைத் தவிர்க்கவும். லிஃப்டைப் பயன்படுத்த வேண்டாம். 112 ஐ அழைத்து வழிமுறைகளைப் பின்பற்றவும். இந்த செயலி யாருக்கும் தகவல் அனுப்பவில்லை.','112 ஐ அழைக்கவும்','இது அவசரநிலையாக இருக்கலாம். ஆபத்து இப்போது இருந்தால் அல்லது சந்தேகம் இருந்தால் கீழே உள்ள வழிமுறைகளைப் பின்பற்றவும்.','நகலெடு','நகலெடுக்கப்பட்டது','செயலாக்கப்படுகிறது…'],
+    hindi:['नमस्ते! मैं आपका SARE समुदाय सहायक हूँ। मैं कैसे मदद करूँ?','शिकायत दर्ज करें','शिकायत की स्थिति देखें','अपनी शिकायत अपने शब्दों में बताएं।','शिकायत संख्या दर्ज करें।','अपना निजी एक्सेस कोड दर्ज करें।','अंकों में शिकायत संख्या दर्ज करें।','यह किस प्रकार की समस्या है?','कौन सा ब्लॉक या स्थान है?','अपनी शिकायत जाँचें।','श्रेणी','स्थान','अवधि','मूल शिकायत','नहीं बताया','पुष्टि करें','सुधारें','रद्द करें','नई बातचीत','आपकी शिकायत सफलतापूर्वक दर्ज हुई।','स्थिति','निजी एक्सेस कोड','स्थिति देखने के लिए कोड और संख्या सुरक्षित रखें।','स्थान और समस्या सहित पूरी सुधरी शिकायत लिखें।','आपकी शिकायत रद्द हुई।','पुष्टि, सुधार या रद्द चुनें।','दिखाई गई श्रेणी चुनें।','कुछ गलत हुआ। जाँचकर फिर प्रयास करें।','आवाज़ रिकॉर्ड करें','रोकें','रिकॉर्डिंग का पाठ बनाया जा रहा है…','पाठ जाँचें, सुधारें और भेजें।','माइक्रोफ़ोन उपलब्ध नहीं है। टाइप करें।','आवाज़ सेवा उपलब्ध नहीं है। टाइप करें।','पाठ बनाने के लिए रिकॉर्डिंग Google Cloud को भेजी जाएगी। जारी रखें?','इस ब्राउज़र में रिकॉर्डिंग प्रारूप समर्थित नहीं है। टाइप करें।','भेजें','भाषा','आपके समुदाय के लिए','स्वचालित पहचान आपात स्थिति चूक सकती है। मदद के लिए SOS दबाएं।','SOS / आपातकाल','आपात सहायता','तत्काल खतरा हो तो संभव हो तो सुरक्षित स्थान पर जाएं। धुएं, आग, बिजली के तारों और गैस रिसाव से दूर रहें। लिफ्ट का उपयोग न करें। 112 पर कॉल करें और निर्देशों का पालन करें। इस ऐप ने किसी को सूचना नहीं दी है।','112 पर कॉल करें','यह आपात स्थिति हो सकती है। खतरा अभी हो या संदेह हो तो नीचे दिए निर्देश अपनाएं।','कॉपी','कॉपी हुआ','प्रक्रिया जारी है…'],
+    malayalam:['നമസ്കാരം! ഞാൻ SARE സമൂഹ സഹായി. എങ്ങനെ സഹായിക്കാം?','പരാതി നൽകുക','പരാതി പരിശോധിക്കുക','നിങ്ങളുടെ പരാതി സ്വന്തം വാക്കുകളിൽ വിവരിക്കുക.','പരാതി നമ്പർ നൽകുക.','സ്വകാര്യ ആക്സസ് കോഡ് നൽകുക.','സംഖ്യയായ പരാതി നമ്പർ നൽകുക.','ഏത് തരത്തിലുള്ള പ്രശ്നമാണ്?','ഏത് ബ്ലോക്ക് അല്ലെങ്കിൽ സ്ഥലം?','പരാതി പരിശോധിക്കുക.','വിഭാഗം','സ്ഥലം','കാലയളവ്','യഥാർത്ഥ പരാതി','നൽകിയിട്ടില്ല','സ്ഥിരീകരിക്കുക','തിരുത്തുക','റദ്ദാക്കുക','പുതിയ സംഭാഷണം','പരാതി വിജയകരമായി രജിസ്റ്റർ ചെയ്തു.','സ്ഥിതി','സ്വകാര്യ ആക്സസ് കോഡ്','പരിശോധിക്കാൻ കോഡും നമ്പറും സൂക്ഷിക്കുക.','സ്ഥലവും പ്രശ്നവും ഉൾപ്പെടുത്തി തിരുത്തിയ പരാതി നൽകുക.','പരാതി റദ്ദാക്കി.','സ്ഥിരീകരിക്കുക, തിരുത്തുക അല്ലെങ്കിൽ റദ്ദാക്കുക തിരഞ്ഞെടുക്കുക.','കാണിച്ച വിഭാഗം തിരഞ്ഞെടുക്കുക.','പിശക് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.','ശബ്ദം റെക്കോർഡ് ചെയ്യുക','നിർത്തുക','ശബ്ദം ടെക്സ്റ്റാക്കുന്നു…','ടെക്സ്റ്റ് പരിശോധിച്ച് തിരുത്തി അയയ്ക്കുക.','മൈക്രോഫോൺ ലഭ്യമല്ല. ടൈപ്പ് ചെയ്യുക.','ശബ്ദ സേവനം ലഭ്യമല്ല. ടൈപ്പ് ചെയ്യുക.','ടെക്സ്റ്റാക്കാൻ റെക്കോർഡിംഗ് Google Cloud ലേക്ക് അയയ്ക്കും. തുടരണോ?','ഈ ബ്രൗസറിൽ റെക്കോർഡിംഗ് പിന്തുണയ്ക്കുന്നില്ല. ടൈപ്പ് ചെയ്യുക.','അയയ്ക്കുക','ഭാഷ','നിങ്ങളുടെ സമൂഹത്തിനായി','സ്വയമേവയുള്ള കണ്ടെത്തൽ അടിയന്തരാവസ്ഥ വിട്ടുപോകാം. സഹായത്തിന് SOS ഉപയോഗിക്കുക.','SOS / അടിയന്തരാവസ്ഥ','അടിയന്തര സഹായം','ഉടനടി അപകടമുണ്ടെങ്കിൽ സാധ്യമെങ്കിൽ സുരക്ഷിത സ്ഥലത്തേക്ക് മാറുക. പുക, തീ, വൈദ്യുതി വയർ, വാതക ചോർച്ച എന്നിവ ഒഴിവാക്കുക. ലിഫ്റ്റ് ഉപയോഗിക്കരുത്. 112 വിളിച്ച് നിർദേശങ്ങൾ പാലിക്കുക. ഈ ആപ്പ് ആരെയും അറിയിച്ചിട്ടില്ല.','112 വിളിക്കുക','ഇത് അടിയന്തരാവസ്ഥ ആയിരിക്കാം. ഇപ്പോൾ അപകടമുണ്ടെങ്കിൽ അല്ലെങ്കിൽ സംശയമുണ്ടെങ്കിൽ താഴെയുള്ള നിർദേശങ്ങൾ പാലിക്കുക.','പകർത്തുക','പകർത്തി','പ്രോസസ്സ് ചെയ്യുന്നു…'],
+    telugu:['నమస్కారం! నేను మీ SARE కమ్యూనిటీ సహాయకుడిని. ఎలా సహాయపడగలను?','ఫిర్యాదు చేయండి','ఫిర్యాదు స్థితి చూడండి','మీ ఫిర్యాదును మీ మాటల్లో వివరించండి.','ఫిర్యాదు నంబర్ నమోదు చేయండి.','మీ ప్రైవేట్ యాక్సెస్ కోడ్ నమోదు చేయండి.','సంఖ్య రూపంలో ఫిర్యాదు నంబర్ నమోదు చేయండి.','ఇది ఏ రకమైన సమస్య?','ఏ బ్లాక్ లేదా ప్రదేశం?','మీ ఫిర్యాదును పరిశీలించండి.','వర్గం','ప్రదేశం','వ్యవధి','అసలు ఫిర్యాదు','అందించలేదు','నిర్ధారించండి','సరిచేయండి','రద్దు చేయండి','కొత్త సంభాషణ','మీ ఫిర్యాదు విజయవంతంగా నమోదైంది.','స్థితి','ప్రైవేట్ యాక్సెస్ కోడ్','స్థితి చూడటానికి కోడ్ మరియు నంబర్ భద్రపరచండి.','ప్రదేశం మరియు సమస్యతో పూర్తి సరిచేసిన ఫిర్యాదు నమోదు చేయండి.','మీ ఫిర్యాదు రద్దు చేయబడింది.','నిర్ధారించండి, సరిచేయండి లేదా రద్దు చేయండి ఎంచుకోండి.','చూపిన వర్గాన్ని ఎంచుకోండి.','లోపం జరిగింది. మళ్లీ ప్రయత్నించండి.','ఆడియో రికార్డ్ చేయండి','ఆపండి','రికార్డింగ్‌ను టెక్స్ట్‌గా మారుస్తోంది…','టెక్స్ట్‌ను పరిశీలించి సరిచేసి పంపండి.','మైక్రోఫోన్ అందుబాటులో లేదు. టైప్ చేయండి.','వాయిస్ సేవ అందుబాటులో లేదు. టైప్ చేయండి.','టెక్స్ట్ కోసం రికార్డింగ్ Google Cloud కు పంపబడుతుంది. కొనసాగించాలా?','ఈ బ్రౌజర్ రికార్డింగ్ ఫార్మాట్‌కు మద్దతు ఇవ్వదు. టైప్ చేయండి.','పంపండి','భాష','మీ సమాజం కోసం','స్వయంచాలక గుర్తింపు అత్యవసర పరిస్థితులను గుర్తించకపోవచ్చు. సహాయం కోసం SOS వాడండి.','SOS / అత్యవసరం','అత్యవసర సహాయం','తక్షణ ప్రమాదం ఉంటే వీలైతే సురక్షిత ప్రదేశానికి వెళ్లండి. పొగ, మంటలు, విద్యుత్ తీగలు మరియు గ్యాస్ లీక్ నుండి దూరంగా ఉండండి. లిఫ్ట్ వాడవద్దు. 112 కు కాల్ చేసి సూచనలు పాటించండి. ఈ యాప్ ఎవరినీ అప్రమత్తం చేయలేదు.','112 కు కాల్ చేయండి','ఇది అత్యవసర పరిస్థితి కావచ్చు. ప్రస్తుతం ప్రమాదం ఉంటే లేదా అనుమానం ఉంటే కింది సూచనలు పాటించండి.','కాపీ','కాపీ అయింది','ప్రాసెస్ చేస్తోంది…'],
+    kannada:['ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ SARE ಸಮುದಾಯ ಸಹಾಯಕ. ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?','ದೂರು ನೀಡಿ','ದೂರು ಪರಿಶೀಲಿಸಿ','ನಿಮ್ಮ ದೂರನ್ನು ನಿಮ್ಮ ಮಾತುಗಳಲ್ಲಿ ವಿವರಿಸಿ.','ದೂರು ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.','ನಿಮ್ಮ ಖಾಸಗಿ ಪ್ರವೇಶ ಕೋಡ್ ನಮೂದಿಸಿ.','ಸಂಖ್ಯೆಯ ರೂಪದಲ್ಲಿ ದೂರು ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.','ಇದು ಯಾವ ರೀತಿಯ ಸಮಸ್ಯೆ?','ಯಾವ ಬ್ಲಾಕ್ ಅಥವಾ ಸ್ಥಳ?','ನಿಮ್ಮ ದೂರನ್ನು ಪರಿಶೀಲಿಸಿ.','ವರ್ಗ','ಸ್ಥಳ','ಅವಧಿ','ಮೂಲ ದೂರು','ನೀಡಿಲ್ಲ','ದೃಢೀಕರಿಸಿ','ತಿದ್ದಿ','ರದ್ದುಮಾಡಿ','ಹೊಸ ಸಂಭಾಷಣೆ','ನಿಮ್ಮ ದೂರು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿದೆ.','ಸ್ಥಿತಿ','ಖಾಸಗಿ ಪ್ರವೇಶ ಕೋಡ್','ಸ್ಥಿತಿ ನೋಡಲು ಕೋಡ್ ಮತ್ತು ಸಂಖ್ಯೆಯನ್ನು ಉಳಿಸಿ.','ಸ್ಥಳ ಮತ್ತು ಸಮಸ್ಯೆ ಸೇರಿಸಿ ಸಂಪೂರ್ಣ ತಿದ್ದಿದ ದೂರು ನಮೂದಿಸಿ.','ನಿಮ್ಮ ದೂರು ರದ್ದಾಗಿದೆ.','ದೃಢೀಕರಿಸಿ, ತಿದ್ದಿ ಅಥವಾ ರದ್ದುಮಾಡಿ ಆಯ್ಕೆಮಾಡಿ.','ತೋರಿಸಿದ ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.','ದೋಷ ಸಂಭವಿಸಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.','ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ','ನಿಲ್ಲಿಸಿ','ರೆಕಾರ್ಡಿಂಗ್ ಪಠ್ಯವಾಗುತ್ತಿದೆ…','ಪಠ್ಯ ಪರಿಶೀಲಿಸಿ ತಿದ್ದಿ ಕಳುಹಿಸಿ.','ಮೈಕ್ರೋಫೋನ್ ಲಭ್ಯವಿಲ್ಲ. ಟೈಪ್ ಮಾಡಿ.','ಧ್ವನಿ ಸೇವೆ ಲಭ್ಯವಿಲ್ಲ. ಟೈಪ್ ಮಾಡಿ.','ಪಠ್ಯಕ್ಕಾಗಿ ರೆಕಾರ್ಡಿಂಗ್ Google Cloud ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಮುಂದುವರಿಯುವುದೇ?','ಈ ಬ್ರೌಸರ್ ರೆಕಾರ್ಡಿಂಗ್ ಸ್ವರೂಪವನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ. ಟೈಪ್ ಮಾಡಿ.','ಕಳುಹಿಸಿ','ಭಾಷೆ','ನಿಮ್ಮ ಸಮುದಾಯಕ್ಕಾಗಿ','ಸ್ವಯಂಚಾಲಿತ ಗುರುತಿಸುವಿಕೆ ತುರ್ತು ಪರಿಸ್ಥಿತಿಯನ್ನು ತಪ್ಪಿಸಬಹುದು. ಸಹಾಯಕ್ಕಾಗಿ SOS ಬಳಸಿ.','SOS / ತುರ್ತು','ತುರ್ತು ಸಹಾಯ','ತಕ್ಷಣದ ಅಪಾಯವಿದ್ದರೆ ಸಾಧ್ಯವಾದರೆ ಸುರಕ್ಷಿತ ಸ್ಥಳಕ್ಕೆ ತೆರಳಿ. ಹೊಗೆ, ಬೆಂಕಿ, ವಿದ್ಯುತ್ ತಂತಿ ಮತ್ತು ಅನಿಲ ಸೋರಿಕೆಯಿಂದ ದೂರವಿರಿ. ಲಿಫ್ಟ್ ಬಳಸಬೇಡಿ. 112 ಗೆ ಕರೆ ಮಾಡಿ ಸೂಚನೆಗಳನ್ನು ಪಾಲಿಸಿ. ಈ ಆಪ್ ಯಾರಿಗೂ ತಿಳಿಸಿಲ್ಲ.','112 ಗೆ ಕರೆ ಮಾಡಿ','ಇದು ತುರ್ತು ಪರಿಸ್ಥಿತಿಯಾಗಿರಬಹುದು. ಈಗ ಅಪಾಯವಿದ್ದರೆ ಅಥವಾ ಅನುಮಾನವಿದ್ದರೆ ಕೆಳಗಿನ ಸೂಚನೆ ಪಾಲಿಸಿ.','ನಕಲಿಸಿ','ನಕಲಾಗಿದೆ','ಪ್ರಕ್ರಿಯೆ ನಡೆಯುತ್ತಿದೆ…']
   };
-  const byId = (id) => document.getElementById(id);
-  const state = { draft: null, recorder: null, stream: null, chunks: [], recordingUrl: null, recordedBlob: null, timer: null, startedAt: null, busy: false, confirmed: false };
-
-  function setMessage(id, text, isError = false) {
-    const target = byId(id);
-    target.textContent = text;
-    target.className = `message ${isError ? "error" : "ok"}`;
-  }
-
-  async function api(url, options = {}) {
-    const response = await fetch(url, options);
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(payload.detail || "We could not complete that request. Please try again.");
-    return payload;
-  }
-
-  function selectedMode() { return document.querySelector("input[name=mode]:checked").value; }
-  function isManualEnglishNeeded() {
-    const language = byId("language").value;
-    return language === "other" || (language !== "english" && byId("input-style").value !== "native_script");
-  }
-  function updateLanguageHelp() {
-    const language = byId("language").value;
-    const style = byId("input-style").value;
-    let text = "English can be reviewed directly. Native-script versions of the listed Indian languages can be prepared as an English draft locally. You will check it before registration.";
-    if (language === "other") text = "Other languages are not configured for local translation. Please provide a resident-reviewed English description; your original text stays visible for review.";
-    else if (language !== "english" && style !== "native_script") text = "Romanized and code-mixed input is not treated as reliably translatable. Please provide a resident-reviewed English description.";
-    byId("language-help").textContent = text;
-    byId("manual-english-wrap").hidden = !isManualEnglishNeeded();
-  }
-  function updateDetails() {
-    byId("other-block-wrap").hidden = byId("block-choice").value !== "other";
-    byId("other-issue-wrap").hidden = byId("category-choice").value !== "OTHER";
-  }
-  function updateUrgency() {
-    const urgent = byId("urgent").checked;
-    byId("urgent-help").hidden = !urgent;
-    byId("typed-submit").disabled = urgent || state.busy || Boolean(state.draft);
-    byId("start-recording").disabled = urgent || state.busy;
-  }
-  function setMode() {
-    const voice = selectedMode() === "voice";
-    byId("typed-area").hidden = voice;
-    byId("voice-area").hidden = !voice;
-    byId("type-instead").hidden = !voice;
-    if (!voice) cleanupRecording(false);
-    updateUrgency();
-  }
-  function blockValue() { return byId("block-choice").value === "other" ? byId("other-block").value.trim() : byId("block-choice").value; }
-  function issueValue() { return byId("category-choice").value === "OTHER" ? byId("other-issue").value.trim() : ISSUE_MAP[byId("category-choice").value]; }
-  function formError() {
-    if (!blockValue()) return "Choose a block/location or enter the other location.";
-    if (!byId("category-choice").value) return "Choose an issue category.";
-    if (!issueValue()) return "Briefly confirm what the other issue is.";
-    return null;
-  }
-  function metadata() {
-    return { block: blockValue(), category: byId("category-choice").value, issue: issueValue(), language: byId("language").value, input_style: byId("input-style").value };
-  }
-  function intakePayload() {
-    const payload = { ...metadata(), text: byId("source-text").value.trim(), urgent: false };
-    const manual = byId("manual-english").value.trim();
-    if (manual) payload.manual_english_description = manual;
-    return payload;
-  }
-  function formatTime(ms) { const seconds = Math.floor(ms / 1000); return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`; }
-  function setRecordingStatus(text, recording = false) { const target = byId("recording-status"); target.textContent = text; target.classList.toggle("is-recording", recording); }
-  function stopTimer() { if (state.timer) window.clearInterval(state.timer); state.timer = null; }
-  function updateTimer() { if (state.startedAt) byId("recording-timer").textContent = formatTime(Date.now() - state.startedAt); }
-  function stopTracks() { if (state.stream) state.stream.getTracks().forEach((track) => track.stop()); state.stream = null; }
-  function cleanupRecording(clearReview = true) {
-    stopTimer(); stopTracks();
-    if (state.recordingUrl) URL.revokeObjectURL(state.recordingUrl);
-    state.recordingUrl = null; state.recordedBlob = null; state.chunks = []; state.recorder = null; state.startedAt = null;
-    if (clearReview) { byId("recording-review").hidden = true; byId("recording-playback").removeAttribute("src"); byId("recording-timer").textContent = "00:00"; setRecordingStatus("Ready to record"); }
-  }
-  function supportedRecordingMime() {
-    if (!window.MediaRecorder) return null;
-    return ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/ogg"].find((type) => MediaRecorder.isTypeSupported(type)) || null;
-  }
-  async function startRecording() {
-    const error = formError();
-    if (error) { setMessage("intake-message", error, true); return; }
-    if (byId("urgent").checked) { updateUrgency(); return; }
-    const mimeType = supportedRecordingMime();
-    if (!navigator.mediaDevices?.getUserMedia || !mimeType) {
-      setRecordingStatus("Recording is not supported in this browser.");
-      setMessage("intake-message", "Your browser cannot make a compatible local recording. Please type your complaint instead.", true);
-      return;
-    }
-    cleanupRecording();
-    try {
-      state.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      state.recorder = new MediaRecorder(state.stream, { mimeType });
-      state.recorder.ondataavailable = (event) => { if (event.data.size) state.chunks.push(event.data); };
-      state.recorder.onerror = () => { setMessage("intake-message", "Recording stopped unexpectedly. Please retry or type your complaint.", true); cleanupRecording(); };
-      state.recorder.onstop = () => {
-        stopTimer(); stopTracks();
-        state.recordedBlob = new Blob(state.chunks, { type: state.recorder.mimeType || mimeType });
-        if (!state.recordedBlob.size) { setMessage("intake-message", "No audio was captured. Please retry or type your complaint.", true); cleanupRecording(); return; }
-        state.recordingUrl = URL.createObjectURL(state.recordedBlob);
-        byId("recording-playback").src = state.recordingUrl;
-        byId("recording-review").hidden = false;
-        byId("start-recording").disabled = false;
-        byId("stop-recording").disabled = true;
-        setRecordingStatus("Recording ready for review");
-      };
-      state.startedAt = Date.now(); state.recorder.start(1000); state.timer = window.setInterval(updateTimer, 250);
-      window.setTimeout(() => { if (state.recorder?.state === "recording") { setMessage("intake-message", "Recording reached the local time limit and was stopped. Review it, then use it or retry.", true); stopRecording(); } }, MAX_RECORDING_MS);
-      byId("start-recording").disabled = true; byId("stop-recording").disabled = false;
-      setRecordingStatus("Recording… tap Stop when you finish", true);
-      setMessage("intake-message", "Recording in progress. Nothing has been registered.");
-    } catch (error) {
-      stopTracks();
-      const denied = error?.name === "NotAllowedError" || error?.name === "SecurityError";
-      setRecordingStatus(denied ? "Microphone permission was not granted" : "Microphone is unavailable");
-      setMessage("intake-message", denied ? "Microphone access was not granted. You can allow it in browser settings or type your complaint instead." : "We could not access a microphone. Please check it or type your complaint instead.", true);
-    }
-  }
-  function stopRecording() { if (state.recorder?.state === "recording") state.recorder.stop(); }
-  async function useRecording() {
-    const error = formError();
-    if (error) { setMessage("intake-message", error, true); return; }
-    if (!state.recordedBlob) { setMessage("intake-message", "Record and review a message first.", true); return; }
-    state.busy = true; updateUrgency(); byId("use-recording").disabled = true;
-    setMessage("intake-message", "Transcribing your recording locally. This may take a little longer the first time…");
-    try {
-      const params = new URLSearchParams({ ...metadata(), urgent: "false" });
-      const preview = await api(`/complaint-intake/voice?${params.toString()}`, { method: "POST", headers: { "Content-Type": state.recordedBlob.type }, body: state.recordedBlob });
-      byId("source-text").value = preview.transcript;
-      document.querySelector("input[name=mode][value=typed]").checked = true;
-      setMode();
-      setMessage("intake-message", "Transcript ready. Please read and correct it, then continue to English review. It is not registered.");
-      byId("source-text").focus();
-    } catch (error) {
-      setMessage("intake-message", `${error.message} Please retry the recording or type your complaint instead.`, true);
-    } finally { state.busy = false; byId("use-recording").disabled = false; updateUrgency(); }
-  }
-  function showDraft(draft) {
-    state.draft = draft;
-    byId("review-card").hidden = false;
-    byId("review-original").value = draft.original_text || "";
-    byId("review-description").value = draft.english_draft || draft.description || "";
-    byId("review-location").textContent = draft.block || "—";
-    byId("review-category").textContent = byId("category-choice").selectedOptions[0]?.textContent || draft.category || "—";
-    updateUrgency();
-    setMessage("review-message", "Draft ready for your review. Saving changes does not register it.");
-    byId("review-card").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  async function submitTyped(event) {
-    event.preventDefault();
-    if (state.draft) { setMessage("intake-message", "Your draft is already ready below. Review it before registering.", true); return; }
-    const error = formError();
-    if (error) { setMessage("intake-message", error, true); return; }
-    if (byId("urgent").checked) { updateUrgency(); return; }
-    if (!byId("source-text").value.trim()) { setMessage("intake-message", "Please describe the issue before continuing.", true); byId("source-text").focus(); return; }
-    state.busy = true; updateUrgency();
-    setMessage("intake-message", "Preparing an English review draft locally. Translation may take a moment the first time…");
-    try {
-      const draft = await api("/complaint-intake/typed", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(intakePayload()) });
-      if (!draft.draft_id) {
-        byId("manual-english-wrap").hidden = false;
-        setMessage("intake-message", `${draft.translation_error || "A resident-reviewed English description is needed."} Nothing has been registered.`, true);
-        byId("manual-english").focus();
-        return;
-      }
-      setMessage("intake-message", "English draft created. It is not a registered complaint.");
-      showDraft(draft);
-    } catch (error) { setMessage("intake-message", error.message, true); }
-    finally { state.busy = false; updateUrgency(); }
-  }
-  function updatedDraftPayload() {
-    return { block: state.draft.block, category: state.draft.category, issue: state.draft.issue, owner: "MAINTENANCE_TEAM", source_text: byId("review-original").value.trim(), source_language: byId("language").value, description: byId("review-description").value.trim(), urgent: false };
-  }
-  async function saveDraft(event) {
-    if (event) event.preventDefault();
-    if (!state.draft) return null;
-    const payload = updatedDraftPayload();
-    if (!payload.source_text || !payload.description) throw new Error("Please complete both the original text and English description.");
-    const saved = await api(`/complaint-drafts/${state.draft.draft_id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    state.draft = saved;
-    byId("review-original").value = saved.original_text || "";
-    byId("review-description").value = saved.english_draft || saved.description || "";
-    setMessage("review-message", "Draft changes saved. It is still not registered.");
-    return saved;
-  }
-  async function confirmDraft() {
-    if (!state.draft || state.confirmed) return;
-    const button = byId("confirm-draft");
-    button.disabled = true;
-    try {
-      await saveDraft();
-      const complaint = await api(`/complaint-drafts/${state.draft.draft_id}/confirm`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirmed: true }) });
-      state.confirmed = true;
-      byId("confirmed-card").hidden = false;
-      byId("confirmed-id").textContent = `#${complaint.complaint_id}`;
-      byId("confirmed-summary").textContent = complaint.description;
-      byId("confirmed-message").textContent = `Complaint #${complaint.complaint_id} has been registered with status ${complaint.status}.`;
-      setMessage("review-message", "Complaint confirmed and registered.");
-      byId("confirmed-card").scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch (error) { button.disabled = false; setMessage("review-message", error.message, true); }
-  }
-  async function trackComplaint(event) {
-    event.preventDefault(); const result = byId("track-result"); const id = byId("track-id").value;
-    result.className = "track-result"; result.textContent = "Looking up complaint…";
-    try {
-      const complaint = await api(`/complaints/${encodeURIComponent(id)}`);
-      const details = document.createElement("div"); details.className = "track-details";
-      [["Complaint", `#${complaint.complaint_id}`], ["Status", complaint.status], ["Location", complaint.block || complaint.location], ["Category", complaint.category], ["Description", complaint.description]].forEach(([label, value]) => {
-        const line = document.createElement("p"); const title = document.createElement("strong");
-        title.textContent = `${label}: `; line.append(title, document.createTextNode(value || "—")); details.append(line);
-      });
-      result.replaceChildren(details);
-    } catch (error) { result.className = "track-result error"; result.textContent = error.message === "Complaint not found" ? "We could not find that complaint ID. Please check the number and try again." : error.message; }
-  }
-  function typeInstead() { document.querySelector("input[name=mode][value=typed]").checked = true; setMode(); byId("source-text").focus(); }
-  function startMode(mode) { document.querySelector(`input[name=mode][value=${mode}]`).checked = true; setMode(); byId("report").scrollIntoView({ behavior: "smooth", block: "start" }); if (mode === "typed") byId("source-text").focus(); else byId("start-recording").focus(); }
-  function trackConfirmed() { const id = byId("confirmed-id").textContent.replace("#", ""); byId("track-id").value = id; byId("track").scrollIntoView({ behavior: "smooth", block: "start" }); byId("track-id").focus(); }
-
-  document.querySelectorAll("input[name=mode]").forEach((input) => input.addEventListener("change", setMode));
-  document.querySelectorAll("[data-start-mode]").forEach((button) => button.addEventListener("click", () => startMode(button.dataset.startMode)));
-  byId("language").addEventListener("change", updateLanguageHelp); byId("input-style").addEventListener("change", updateLanguageHelp);
-  byId("block-choice").addEventListener("change", updateDetails); byId("category-choice").addEventListener("change", updateDetails); byId("urgent").addEventListener("change", updateUrgency);
-  byId("intake-form").addEventListener("submit", submitTyped); byId("start-recording").addEventListener("click", startRecording); byId("stop-recording").addEventListener("click", stopRecording); byId("retry-recording").addEventListener("click", startRecording); byId("use-recording").addEventListener("click", useRecording); byId("type-instead").addEventListener("click", typeInstead);
-  byId("draft-form").addEventListener("submit", async (event) => { try { await saveDraft(event); } catch (error) { setMessage("review-message", error.message, true); } }); byId("confirm-draft").addEventListener("click", confirmDraft); byId("track-form").addEventListener("submit", trackComplaint); byId("track-confirmed").addEventListener("click", trackConfirmed);
-  window.addEventListener("pagehide", () => cleanupRecording(false));
-  setMode(); updateLanguageHelp(); updateDetails(); updateUrgency();
+  const dictionaries=Object.fromEntries(Object.entries(rows).map(([lang,values])=>[lang,Object.fromEntries(keys.map((k,i)=>[k,values[i]]))]));
+  const categoryNames={english:['Water','Lift','Electrical','Plumbing','Cleanliness','Security','Other'],tamil:['தண்ணீர்','மின்தூக்கி','மின்சாரம்','குழாய்','தூய்மை','பாதுகாப்பு','மற்றவை'],hindi:['पानी','लिफ्ट','बिजली','पाइपलाइन','सफाई','सुरक्षा','अन्य'],malayalam:['വെള്ളം','ലിഫ്റ്റ്','വൈദ്യുതി','പ്ലംബിംഗ്','വൃത്തി','സുരക്ഷ','മറ്റുള്ളവ'],telugu:['నీరు','లిఫ్ట్','విద్యుత్','ప్లంబింగ్','పరిశుభ్రత','భద్రత','ఇతర'],kannada:['ನೀರು','ಲಿಫ್ಟ್','ವಿದ್ಯುತ್','ಕೊಳಾಯಿ','ಸ್ವಚ್ಛತೆ','ಭದ್ರತೆ','ಇತರೆ']};
+  const activeLanguage=()=> dictionaries[$('language').value] ? $('language').value : 'english';
+  const dayWords={english:['day','days'],tamil:['நாள்','நாட்கள்'],hindi:['दिन','दिन'],malayalam:['ദിവസം','ദിവസങ്ങൾ'],telugu:['రోజు','రోజులు'],kannada:['ದಿನ','ದಿನಗಳು']};
+  function durationLabel(value){if(!value)return value;const match=value.match(/^(\d+) days?$/i);if(!match)return value;return match[1]+' '+dayWords[activeLanguage()][match[1]==='1'?0:1];}
+  const statusLabels={REGISTERED:['Registered','பதிவு செய்யப்பட்டது','पंजीकृत','രജിസ്റ്റർ ചെയ്തു','నమోదైంది','ನೋಂದಾಯಿಸಲಾಗಿದೆ'],ASSIGNED:['Assigned','பொறுப்பளிக்கப்பட்டது','सौंपा गया','ഏൽപ്പിച്ചു','అప్పగించబడింది','ನಿಯೋಜಿಸಲಾಗಿದೆ'],OPEN:['Open','திறந்துள்ளது','खुला','തുറന്നു','తెరిచి ఉంది','ತೆರೆದಿದೆ'],ACKNOWLEDGED:['Acknowledged','ஏற்கப்பட்டது','स्वीकार किया','അംഗീകരിച്ചു','అంగీకరించబడింది','ಸ್ವೀಕರಿಸಲಾಗಿದೆ'],IN_PROGRESS:['In progress','செயலில் உள்ளது','कार्य जारी','പ്രവർത്തനം നടക്കുന്നു','పనిలో ఉంది','ಪ್ರಗತಿಯಲ್ಲಿದೆ'],RESOLVED:['Resolved','தீர்க்கப்பட்டது','हल हुआ','പരിഹരിച്ചു','పరిష్కరించబడింది','ಪರಿಹರಿಸಲಾಗಿದೆ'],CLOSED:['Closed','மூடப்பட்டது','बंद','അടച്ചു','మూసివేయబడింది','ಮುಚ್ಚಲಾಗಿದೆ']};
+  const statusLabel=value=>statusLabels[value]?.[['english','tamil','hindi','malayalam','telugu','kannada'].indexOf(activeLanguage())]||value;
+  const complaintIdLabel=()=>({english:'Complaint ID',tamil:'புகார் எண்',hindi:'शिकायत संख्या',malayalam:'പരാതി നമ്പർ',telugu:'ఫిర్యాదు నంబర్',kannada:'ದೂರು ಸಂಖ್ಯೆ'})[activeLanguage()];
+  function locationLabel(value){if(!value)return value;const m=value.match(/^([ABC]) Block$/i);if(!m)return value;const block={english:'Block',tamil:'பிளாக்',hindi:'ब्लॉक',malayalam:'ബ്ലോക്ക്',telugu:'బ్లాక్',kannada:'ಬ್ಲಾಕ್'}[activeLanguage()];return m[1].toUpperCase()+' '+block;}
+  const categoryIds=['WATER','LIFT','ELECTRICAL','PLUMBING','CLEANLINESS','SECURITY','OTHER'];
+  const categoryLabel=id=>categoryNames[activeLanguage()][categoryIds.indexOf(id)]||id;
+  let generation=0,originalTranscript=null;
+  let state='welcome',session=null,candidate=null,busy=false,recorder=null,chunks=[],stream=null,mode='typed',voiceConfig=null, timer=null, audioContext=null, animation=null, actionSpec=[];
+  const storageKey='sare-chat-v1';
+  function save(){try{const safeState=['welcome','complaint','location','category','correction','review','track_id'].includes(state)?state:'welcome';sessionStorage.setItem(storageKey,JSON.stringify({language:$('language').value,state:safeState,originalTranscript,session:safeState==='welcome'?null:session,candidate:safeState==='welcome'?null:candidate,mode, input:safeState==='welcome'?'':$('input').value, savedAt:Date.now()}));}catch{}}
+  const t=k=>({type:{english:'Type',tamil:'தட்டச்சு',hindi:'टाइप करें',malayalam:'ടൈപ്പ് ചെയ്യുക',telugu:'టైప్ చేయండి',kannada:'ಟೈಪ್ ಮಾಡಿ'},speak:{english:'Speak',tamil:'பேசுங்கள்',hindi:'बोलें',malayalam:'സംസാരിക്കുക',telugu:'మాట్లాడండి',kannada:'ಮಾತನಾಡಿ'},voiceUse:{english:'Use this transcript',tamil:'இந்த உரையைப் பயன்படுத்து',hindi:'इस पाठ का उपयोग करें',malayalam:'ഈ ടെക്സ്റ്റ് ഉപയോഗിക്കുക',telugu:'ఈ పాఠాన్ని ఉపయోగించండి',kannada:'ಈ ಪಠ್ಯವನ್ನು ಬಳಸಿ'},voiceRetry:{english:'Record again',tamil:'மீண்டும் பதிவுசெய்',hindi:'फिर से रिकॉर्ड करें',malayalam:'വീണ്ടും റെക്കോർഡ് ചെയ്യുക',telugu:'మళ్లీ రికార్డ్ చేయండి',kannada:'ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ'},voiceReview:{english:'Please check the transcript. If it is wrong, select your language above and record again. Suggested language:',tamil:'உரையைச் சரிபார்க்கவும். தவறாக இருந்தால் மேலே மொழியைத் தேர்ந்தெடுத்து மீண்டும் பதிவுசெய்யவும். பரிந்துரைக்கப்பட்ட மொழி:',hindi:'पाठ जाँचें। गलत हो तो ऊपर भाषा चुनकर फिर रिकॉर्ड करें। सुझाई गई भाषा:',malayalam:'ടെക്സ്റ്റ് പരിശോധിക്കുക. തെറ്റാണെങ്കിൽ മുകളിൽ ഭാഷ തിരഞ്ഞെടുത്ത് വീണ്ടും റെക്കോർഡ് ചെയ്യുക. നിർദ്ദേശിച്ച ഭാഷ:',telugu:'పాఠాన్ని పరిశీలించండి. తప్పుగా ఉంటే పైన భాషను ఎంచుకుని మళ్లీ రికార్డ్ చేయండి. సూచించిన భాష:',kannada:'ಪಠ್ಯವನ್ನು ಪರಿಶೀಲಿಸಿ. ತಪ್ಪಾಗಿದ್ದರೆ ಮೇಲೆ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ. ಸೂಚಿಸಿದ ಭಾಷೆ:'}}[k]?.[activeLanguage()])||dictionaries[activeLanguage()][k]||dictionaries.english[k]||k;
+  const voiceErrors={
+    no_speech:{english:'No speech was recognized. Check your microphone and try again, or type your complaint.',tamil:'பேச்சை அறிய முடியவில்லை. மைக்ரோஃபோனைச் சரிபார்த்து மீண்டும் பதிவு செய்யவும் அல்லது தட்டச்சு செய்யவும்.',hindi:'आवाज़ समझ में नहीं आई। माइक्रोफ़ोन जाँचकर फिर रिकॉर्ड करें या टाइप करें।',malayalam:'സംസാരം തിരിച്ചറിഞ്ഞില്ല. മൈക്രോഫോൺ പരിശോധിച്ച് വീണ്ടും റെക്കോർഡ് ചെയ്യുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക.',telugu:'మాటలు గుర్తించబడలేదు. మైక్రోఫోన్ తనిఖీ చేసి మళ్లీ రికార్డ్ చేయండి లేదా టైప్ చేయండి.',kannada:'ಮಾತು ಗುರುತಿಸಲಿಲ್ಲ. ಮೈಕ್ರೊಫೋನ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ.'},
+    unsupported_format:{english:'This recording format is not supported. Try another browser or type your complaint.',tamil:'இந்தப் பதிவு வடிவம் ஆதரிக்கப்படவில்லை. வேறு உலாவியை முயற்சிக்கவும் அல்லது தட்டச்சு செய்யவும்.',hindi:'यह रिकॉर्डिंग प्रारूप समर्थित नहीं है। दूसरा ब्राउज़र आज़माएं या टाइप करें।',malayalam:'ഈ റെക്കോർഡിംഗ് ഫോർമാറ്റ് പിന്തുണയ്ക്കുന്നില്ല. മറ്റൊരു ബ്രൗസർ ഉപയോഗിക്കുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക.',telugu:'ఈ రికార్డింగ్ ఫార్మాట్‌కు మద్దతు లేదు. వేరే బ్రౌజర్ వాడండి లేదా టైప్ చేయండి.',kannada:'ಈ ರೆಕಾರ್ಡಿಂಗ್ ಸ್ವರೂಪ ಬೆಂಬಲಿತವಲ್ಲ. ಬೇರೆ ಬ್ರೌಸರ್ ಬಳಸಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ.'},
+    recording_failed:{english:'The recording could not be read. Check your microphone and record again, or type.',tamil:'பதிவைப் படிக்க முடியவில்லை. மைக்ரோஃபோனைச் சரிபார்த்து மீண்டும் பதிவு செய்யவும் அல்லது தட்டச்சு செய்யவும்.',hindi:'रिकॉर्डिंग पढ़ी नहीं जा सकी। माइक्रोफ़ोन जाँचकर फिर रिकॉर्ड करें या टाइप करें।',malayalam:'റെക്കോർഡിംഗ് വായിക്കാനായില്ല. മൈക്രോഫോൺ പരിശോധിച്ച് വീണ്ടും റെക്കോർഡ് ചെയ്യുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക.',telugu:'రికార్డింగ్ చదవలేకపోయాం. మైక్రోఫోన్ తనిఖీ చేసి మళ్లీ రికార్డ్ చేయండి లేదా టైప్ చేయండి.',kannada:'ರೆಕಾರ್ಡಿಂಗ್ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮೈಕ್ರೊಫೋನ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ.'},
+    quota_exceeded:{english:'The voice limit has been reached. Please type your complaint or try later.',tamil:'குரல் பயன்பாட்டு வரம்பை அடைந்துவிட்டோம். தட்டச்சு செய்யவும் அல்லது பின்னர் முயற்சிக்கவும்.',hindi:'आवाज़ की सीमा पूरी हो गई है। टाइप करें या बाद में कोशिश करें।',malayalam:'ശബ്ദ ഉപയോഗ പരിധി കഴിഞ്ഞു. ടൈപ്പ് ചെയ്യുക അല്ലെങ്കിൽ പിന്നീട് ശ്രമിക്കുക.',telugu:'వాయిస్ పరిమితి చేరుకుంది. టైప్ చేయండి లేదా తర్వాత ప్రయత్నించండి.',kannada:'ಧ್ವನಿ ಮಿತಿ ತಲುಪಿದೆ. ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.'},
+    provider_unavailable:{english:'Voice transcription is temporarily unavailable. Try again later or type your complaint.',tamil:'குரல் உரையாக்கம் தற்காலிகமாகக் கிடைக்கவில்லை. பின்னர் முயற்சிக்கவும் அல்லது தட்டச்சு செய்யவும்.',hindi:'आवाज़ को पाठ में बदलने की सेवा अभी उपलब्ध नहीं है। बाद में कोशिश करें या टाइप करें।',malayalam:'ശബ്ദം ടെക്സ്റ്റാക്കുന്ന സേവനം താൽക്കാലികമായി ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക.',telugu:'వాయిస్‌ను టెక్స్ట్‌గా మార్చే సేవ ప్రస్తుతం అందుబాటులో లేదు. తర్వాత ప్రయత్నించండి లేదా టైప్ చేయండి.',kannada:'ಧ್ವನಿಯನ್ನು ಪಠ್ಯಕ್ಕೆ ಬದಲಿಸುವ ಸೇವೆ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ. ನಂತರ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ.'}
+  };
+  function voiceError(code){say(voiceErrors[code]?.[activeLanguage()]||voiceErrors.provider_unavailable[activeLanguage()]);}
+  const scroll=()=>{messages.scrollTop=messages.scrollHeight;};
+  function say(text,who='assistant',key=null){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;if(key)el.dataset.i18n=key;messages.append(el);scroll();return el;}
+  const sayKey=k=>say(t(k),'assistant',k);
+  function buttons(items){actionSpec=items;actions.replaceChildren();items.forEach(([key,fn,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label?categoryLabel(label):t(key);b.onclick=()=>{fn();save();};actions.append(b);});}
+  function localize(){document.documentElement.lang=({english:'en',tamil:'ta',hindi:'hi',malayalam:'ml',telugu:'te',kannada:'kn'})[activeLanguage()];for(const id of ['send','subtitle','hint','sos'])$(id).textContent=t(id);$('language-label').textContent=t('language');$('new').textContent=t('new');$('input').placeholder=t('describe');$('input').setAttribute('aria-label',t('describe'));$('mic').setAttribute('aria-label',t(recorder?.state==='recording'?'stop':'record'));messages.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));buttons(actionSpec);messages.querySelectorAll('.dynamic-card').forEach(el=>el._render());}
+  async function api(url,body,method='POST',headers={'Content-Type':'application/json'}){const current=generation;const r=await fetch(url,{method,headers,body:headers['Content-Type']==='application/json'?JSON.stringify(body):body});if(current!==generation)throw Error('stale');if(!r.ok)throw Error(r.headers?.get?.('X-SARE-Voice-Error')||'request');const d=await r.json();if(current!==generation)throw Error('stale');return d;}
+  async function processing(fn,key='processing'){const indicator=document.createElement('div');indicator.className='bubble assistant typing';indicator.setAttribute('role','status');indicator.setAttribute('aria-label',t(key));indicator.append(document.createTextNode(t(key)+' '));for(let i=0;i<3;i++)indicator.append(document.createElement('span'));messages.append(indicator);scroll();try{return await fn();}finally{indicator.remove();}}
+  function welcome(){generation++;busy=false;$('send').disabled=false;if(recorder?.state==='recording')recorder.stop();try{sessionStorage.removeItem(storageKey);}catch{} state='welcome';session=null;candidate=null;originalTranscript=null;mode='typed';$('input').value='';messages.replaceChildren();sayKey('welcome');buttons([['type',()=>{state='complaint';buttons([]);sayKey('describe');}],['track',()=>{state='track_id';buttons([]);sayKey('trackId');}]]);save();}
+  function card(render,extra=''){const el=document.createElement('section');el.className='card dynamic-card '+extra;el._render=()=>{el.replaceChildren();render(el);};el._render();messages.append(el);scroll();}
+  function line(el,label,value,copy=false){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value||t('missing');el.append(dt,dd);if(copy){const b=document.createElement('button');b.className='copy';b.textContent=t('copy');b.onclick=async()=>{try{await navigator.clipboard.writeText(String(value));b.textContent=t('copied');}catch{const range=document.createRange();range.selectNodeContents(dd);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}};dd.append(' ',b);}}
+  function emergency(ambiguous=false){card(el=>{const h=document.createElement('strong');h.textContent=t('emergencyTitle');const p=document.createElement('p');p.textContent=(ambiguous?t('ambiguous')+' ':'')+t('emergencyText');const a=document.createElement('a');a.href='tel:112';a.textContent=t('call');el.append(h,p,a);},'emergency');}
+  function show(c){candidate=c;if(c.follow_up){state=c.location?'category':'location';sayKey(state==='category'?'categoryAsk':'locationAsk');if(state==='category')buttons(['WATER','LIFT','ELECTRICAL','PLUMBING','CLEANLINESS','SECURITY','OTHER'].map(x=>[x,()=>submit(x),x]));else buttons([]);return;}state='review';card(el=>{const h=document.createElement('strong');h.textContent=t('review');const dl=document.createElement('dl');line(dl,t('category'),categoryLabel(c.category));line(dl,t('location'),locationLabel(c.location));line(dl,t('duration'),durationLabel(c.duration_text));line(dl,t('original'),originalTranscript||c.original_description);if(originalTranscript&&originalTranscript!==c.original_description)line(dl,t('correct'),c.original_description);el.append(h,dl);});buttons([['confirm',confirm],['correct',correct]]);}
+  async function update(){const c=await api('/chat/sessions/'+session,{description:candidate.original_description,language:candidate.language,category:candidate.category,location:candidate.location,duration_text:candidate.duration_text,intake_mode:mode},'PUT');show(c);}
+  async function submit(text,alreadyShown=false){const current=generation;if(busy)return;if(!text.trim())return;if(mode!=='voice')text=text.trim();if(!alreadyShown)say(state==='category'?categoryLabel(text.toUpperCase()):text,'resident');const danger=SareEmergency.detect(text);if(danger!=='none')emergency(danger==='ambiguous');busy=true;$('send').disabled=true;try{await processing(async()=>{if(state==='welcome'){state='complaint';buttons([]);}if(state==='complaint'){const c=await api('/chat/sessions',{description:text,language:activeLanguage(),intake_mode:mode});session=c.session;candidate=c;if(c.follow_up)show(c);else await update();}else if(state==='location'){candidate.location=text;await update();}else if(state==='category'){const value=text.toUpperCase();if(!['WATER','LIFT','ELECTRICAL','PLUMBING','CLEANLINESS','SECURITY','OTHER'].includes(value))sayKey('badCategory');else{candidate.category=value;await update();}}else if(state==='correction'){candidate.original_description=text;candidate.category=null;candidate.location=null;candidate.duration_text=null;await update();}else if(state==='track_id'){if(!/^#?\d+$/.test(text))sayKey('numeric');else{candidate={id:Number(text.replace('#',''))};state='track_code';sayKey('trackCode');}}else if(state==='track_code'){const result=await api('/chat/track',{complaint_id:candidate.id,access_code:text});card(el=>{const dl=document.createElement('dl');line(dl,complaintIdLabel(),'#'+result.complaint_id);line(dl,t('status'),statusLabel(result.status));el.append(dl);});state='done';buttons([['new',welcome]]);}else if(state==='review')sayKey('choose');});}catch(e){if(current===generation){sayKey('error');$('input').value=text;}}finally{if(current===generation){busy=false;$('send').disabled=false;mode='typed';save();}}}
+  async function confirm(){const current=generation;if(busy)return;busy=true;buttons([]);try{const d=await processing(()=>api('/chat/sessions/'+session+'/confirm',{confirmed:true}));state='done';card(el=>{const icon=document.createElement('span');icon.className='success-icon';icon.textContent='✓';const h=document.createElement('strong');h.textContent=' '+t('success');const dl=document.createElement('dl');line(dl,complaintIdLabel(),'#'+d.complaint_id,true);line(dl,t('status'),statusLabel(d.status));line(dl,t('code'),d.access_code,true);const p=document.createElement('p');p.textContent=t('save');el.append(icon,h,dl,p);});buttons([['new',welcome]]);}catch{if(current===generation){sayKey('error');buttons([['confirm',confirm],['correct',correct]]);}}finally{if(current===generation){busy=false;save();}}}
+  function correct(){state='correction';buttons([]);$('input').value=candidate.original_description;sayKey('correctPrompt');$('input').focus();}async function cancel(){if(busy)return;busy=true;try{await processing(()=>api('/chat/sessions/'+session+'/cancel',{}));state='done';sayKey('cancelled');buttons([['new',welcome]]);}catch{sayKey('error');}finally{busy=false;save();}}
+  $('form').onsubmit=e=>{e.preventDefault();const value=$('input').value;$('input').value='';submit(value);};$('new').onclick=welcome;$('sos').onclick=()=>emergency();$('language').onchange=()=>{try{localStorage.setItem('sare-language',activeLanguage());}catch{}if(candidate)candidate.language=activeLanguage();localize();save();};$('input').addEventListener('input',save);window.addEventListener('pagehide',save);
+  fetch('/voice-intake/config').then(r=>r.ok?r.json():Promise.reject()).then(c=>{voiceConfig=c;}).catch(()=>{});
+  $('mic').onclick=async()=>{const micGeneration=generation;try{if(recorder?.state==='recording'){recorder.stop();return;}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('micUnavailable');if(!voiceConfig||!voiceConfig.available){const response=await fetch('/voice-intake/config');if(response.ok)voiceConfig=await response.json();if(!voiceConfig||!voiceConfig.available)throw Error('voiceUnavailable');}if(voiceConfig.cloud_stt_enabled&&!window.confirm(t('privacy')))return;const formats=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/ogg'].filter(x=>MediaRecorder.isTypeSupported(x));if(!formats.length)throw Error('format');stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:1}}});if(micGeneration!==generation){stream.getTracks().forEach(x=>x.stop());return;}chunks=[];let recordingFailed=false,mime=null;for(const format of formats){try{recorder=new MediaRecorder(stream,{mimeType:format});mime=format;break;}catch{/* Try another browser-supported container. */}}if(!mime)throw Error('format');recorder.onerror=()=>{recordingFailed=true;};const selectedLanguage=$('language').value, recordingGeneration=generation;recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.onstop=async()=>{clearInterval(timer);cancelAnimationFrame(animation);stream.getTracks().forEach(x=>x.stop());if(audioContext)audioContext.close();$('recording').hidden=true;$('mic').classList.remove('active');localize();if(recordingGeneration!==generation)return;try{if(recordingFailed)throw Error('recording_failed');const blob=new Blob(chunks,{type:recorder.mimeType||chunks[0]?.type||mime});if(!blob.size)throw Error('recording_failed');const d=await processing(()=>api('/resident-intake/voice?transcript_only=true&language='+encodeURIComponent(selectedLanguage),blob,'POST',{'Content-Type':blob.type}),'transcribing');mode='voice';if(state==='welcome'||state==='complaint')originalTranscript=d.transcript;
+        if(selectedLanguage==='auto') { if(d.language && dictionaries[d.language]) $('language').value=d.language; }
+        say(d.transcript,'resident'); sayKey('edit'); $('input').value=d.transcript;
+        const choices=[];
+        choices.push(['voiceUse',()=>{const text=$('input').value;$('input').value='';buttons([]);if(text===d.transcript) submit(d.transcript,true); else submit(text,true);}]);
+        choices.push(['voiceRetry',()=>{buttons([]);$('input').value='';$('mic').click();}]);
+        buttons(choices);}catch(e){if(recordingGeneration===generation)voiceError(Object.hasOwn(voiceErrors,e.message)?e.message:'provider_unavailable');}};recorder.start();$('mic').classList.add('active');$('recording').hidden=false;localize();const start=Date.now(), maxRecordingMs=30000;timer=setInterval(()=>{const seconds=Math.min(30,Math.floor((Date.now()-start)/1000));$('record-time').textContent='00:'+String(seconds).padStart(2,'0')+' / 00:30';if(Date.now()-start>=maxRecordingMs&&recorder.state==='recording')recorder.stop();},250);try{const AudioCtx=window.AudioContext||window.webkitAudioContext;audioContext=new AudioCtx();const analyser=audioContext.createAnalyser();audioContext.createMediaStreamSource(stream).connect(analyser);analyser.fftSize=256;const data=new Uint8Array(analyser.fftSize),canvas=$('wave'),ctx=canvas.getContext('2d');const draw=()=>{analyser.getByteTimeDomainData(data);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#b52e38';ctx.beginPath();data.forEach((v,i)=>{const x=i*canvas.width/data.length,y=v/255*canvas.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();animation=requestAnimationFrame(draw);};draw();}catch{/* Recording remains usable if visualization is unavailable. */}}catch(e){stream?.getTracks().forEach(x=>x.stop());sayKey(e.message in dictionaries.english?e.message:'micUnavailable');}};
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',scroll);
+  let saved;try{saved=JSON.parse(sessionStorage.getItem(storageKey));}catch{};
+  let preferred='tamil';try{preferred=localStorage.getItem('sare-language')||preferred;}catch{}if(!dictionaries[preferred])preferred='tamil';$('language').value=preferred;
+  if(saved && Date.now()-saved.savedAt<86400000 && dictionaries[saved.language]){
+    $('language').value=preferred;localize();state=saved.state;session=saved.session;candidate=saved.candidate;originalTranscript=saved.originalTranscript||null;mode=saved.mode||'typed';$('input').value=saved.input||'';
+    if(state==='review' && candidate && session)show(candidate);
+    else if(state==='location' && candidate && session){sayKey('locationAsk');buttons([]);}
+    else if(state==='category' && candidate && session){sayKey('categoryAsk');buttons(categoryIds.map(x=>[x,()=>submit(x),x]));}
+    else if(state==='correction' && candidate && session)correct();
+    else if(state==='complaint'){sayKey('describe');buttons([]);}
+    else if(state==='track_id'){sayKey('trackId');buttons([]);}
+    else welcome();
+  }else{localize();welcome();}
+  if(window.location && new URLSearchParams(window.location.search).has('track')) { state='track_id'; messages.replaceChildren(); buttons([]); sayKey('trackId'); }
 })();

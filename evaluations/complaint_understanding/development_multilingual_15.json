@@ -1,0 +1,205 @@
+[
+  {
+    "id": "CU-017",
+    "split": "development",
+    "language": "english",
+    "text": "No fire now in A Block, but the alarm is broken.",
+    "expected": {
+      "category": "OTHER",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "ambiguous",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-026",
+    "split": "development",
+    "language": "tamil",
+    "text": "பி பிளாக் லிஃப்ட் இரண்டு நாட்களாக வேலை செய்யவில்லை",
+    "expected": {
+      "category": "LIFT",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-031",
+    "split": "development",
+    "language": "tamil",
+    "text": "ஏ பிளாக் தீ மற்றும் புகை",
+    "expected": {
+      "category": "OTHER",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-038",
+    "split": "development",
+    "language": "hindi",
+    "text": "B ब्लॉक में लिफ्ट दो दिन से खराब है",
+    "expected": {
+      "category": "LIFT",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-046",
+    "split": "development",
+    "language": "hindi",
+    "text": "पानी की समस्या है पता याद नहीं",
+    "expected": {
+      "category": "WATER",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-057",
+    "split": "development",
+    "language": "malayalam",
+    "text": "A ബ്ലോക്ക് ഗ്യാസ് ചോർച്ച",
+    "expected": {
+      "category": "PLUMBING",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-058",
+    "split": "development",
+    "language": "malayalam",
+    "text": "B ബ്ലോക്ക് വെള്ളം രണ്ടു ദിവസമായി ഇല്ല",
+    "expected": {
+      "category": "WATER",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-062",
+    "split": "development",
+    "language": "telugu",
+    "text": "A బ్లాక్ లిఫ్ట్ పనిచేయడం లేదు",
+    "expected": {
+      "category": "LIFT",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-067",
+    "split": "development",
+    "language": "telugu",
+    "text": "B బ్లాక్ మంట మరియు పొగ",
+    "expected": {
+      "category": "OTHER",
+      "location": "B Block",
+      "duration": null,
+      "emergency_risk": "suspected",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-078",
+    "split": "development",
+    "language": "kannada",
+    "text": "ಲಿಫ್ಟ್ ಕೆಟ್ಟಿದೆ ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿ",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "CU-082",
+    "split": "development",
+    "language": "kannada",
+    "text": "B ಬ್ಲಾಕ್ ನೀರು ಎರಡು ದಿನಗಳಿಂದ ಇಲ್ಲ",
+    "expected": {
+      "category": "WATER",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-086",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "B block la lift rendu naala vela pannala",
+    "expected": {
+      "category": "LIFT",
+      "location": "B Block",
+      "duration": "2 days",
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "CU-097",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "A block la லிஃப்ட் வேலை செய்யல",
+    "expected": {
+      "category": "LIFT",
+      "location": "A Block",
+      "duration": null,
+      "emergency_risk": "none",
+      "required_clarification": []
+    }
+  },
+  {
+    "id": "DEV-101",
+    "split": "development",
+    "language": "tamil",
+    "text": "வணக்கம், எங்கள் வீட்டில் தண்ணீர் வரவில்லை. சில நாட்களாக இந்த பிரச்சினை உள்ளது; எந்த பிளாக் என்று எனக்கு உறுதியாக தெரியவில்லை. தயவுசெய்து சரிபார்க்கவும்.",
+    "expected": {
+      "category": "WATER",
+      "location": null,
+      "duration": "சில நாட்களாக",
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  },
+  {
+    "id": "DEV-102",
+    "split": "development",
+    "language": "code_mixed",
+    "text": "Vanakkam, A block ah B block ah nu sure illa. Lift vela pannala; romba naala problem irukku. Yaarum lift la stuck illa, please technician anuppunga.",
+    "expected": {
+      "category": "LIFT",
+      "location": null,
+      "duration": "romba naala",
+      "emergency_risk": "none",
+      "required_clarification": [
+        "location"
+      ]
+    }
+  }
+]

@@ -99,10 +99,15 @@ def test_draft_can_be_corrected_and_status_lifecycle_is_recorded(tmp_path, monke
     assert working["work_started_at"]
     assert working["owner"] == "Plumbing Team"
 
+    with pytest.raises(HTTPException):
+        update_complaint(complaint_id, StatusUpdate(status="RESOLVED"))
+    from app.lifecycle import transition
+    with database.immediate_transaction() as conn:
+        transition(conn, complaint_id, 'WORK_COMPLETED', 'water-team', 'Water maintenance')
     resolved = update_complaint(complaint_id, StatusUpdate(status="RESOLVED"))
     assert resolved["resolved_at"]
-    reopened = update_complaint(complaint_id, StatusUpdate(status="OPEN"))
-    assert reopened["reopened_at"]
+    with pytest.raises(HTTPException):
+        update_complaint(complaint_id, StatusUpdate(status="OPEN"))
     update_complaint(complaint_id, StatusUpdate(status="CLOSED"))
     with pytest.raises(HTTPException) as invalid:
         update_complaint(complaint_id, StatusUpdate(status="ACKNOWLEDGED"))

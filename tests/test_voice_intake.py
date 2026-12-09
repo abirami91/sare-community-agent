@@ -11,7 +11,6 @@ from app import database, main
 from app.speech import (
     AudioDecodeError,
     AudioValidationError,
-    FasterWhisperTranscriber,
     TranscriptionError,
     read_audio_duration,
     transcribe_upload,
@@ -32,9 +31,9 @@ class StubTranscriber:
         self.path = None
 
     def transcribe(self, path, model_name, *, language=None):
-        self.path = Path(path)
+        self.path = path
         self.calls.append((self.path, model_name, language))
-        assert self.path.is_file()
+        assert not self.path.closed and self.path.getvalue()
         if self.error:
             raise self.error
         return {
@@ -85,8 +84,8 @@ class FakeAudioContainer:
     def __exit__(self, *_args):
         return False
 
-    def decode(self, *, audio):
-        self.decode_calls.append(audio)
+    def decode(self, stream):
+        self.decode_calls.append(stream)
         yield from self.frames
 
 
@@ -107,7 +106,7 @@ def test_read_audio_duration_decodes_frames_when_browser_media_has_no_duration_m
     install_fake_av(monkeypatch, container)
 
     assert read_audio_duration(audio, maximum_seconds=10, maximum_bytes=100) == 1.5
-    assert container.decode_calls == [0]
+    assert container.decode_calls == [container.streams[0]]
 
 
 def test_read_audio_duration_stops_fallback_decoding_at_duration_limit(monkeypatch):
@@ -124,7 +123,7 @@ def test_read_audio_duration_stops_fallback_decoding_at_duration_limit(monkeypat
         transcribe_upload(
             b"browser-media",
             "audio/webm",
-            "base",
+            "chirp_3",
             transcriber=transcriber,
             maximum_bytes=100,
             maximum_seconds=1,
@@ -166,12 +165,12 @@ def test_read_audio_duration_rejects_oversized_and_malformed_media(tmp_path, mon
         read_audio_duration(malformed, maximum_seconds=10, maximum_bytes=100)
 
 
-def test_transcribe_upload_returns_raw_text_and_deletes_temporary_audio():
+def test_transcribe_upload_returns_raw_text_and_closes_in_memory_audio():
     transcriber = StubTranscriber(transcript="  Bblock la lift work aala ")
     result = transcribe_upload(
         b"dummy-wave-data",
         "audio/wav; charset=binary",
-        "base",
+        "chirp_3",
         transcriber=transcriber,
         duration_reader=lambda _path: 4.5,
         maximum_bytes=100,
@@ -180,65 +179,9 @@ def test_transcribe_upload_returns_raw_text_and_deletes_temporary_audio():
 
     assert result["transcript"] == "  Bblock la lift work aala "
     assert result["duration_seconds"] == 4.5
-    assert result["model"] == "base"
-    assert transcriber.calls[0][1] == "base"
-    assert not transcriber.path.exists()
-
-
-@pytest.mark.parametrize(
-    ("selected_language", "expected_code"),
-    [
-        ("english", "en"),
-        ("tamil", "ta"),
-        ("hindi", "hi"),
-        ("malayalam", "ml"),
-        ("telugu", "te"),
-        ("kannada", "kn"),
-    ],
-)
-def test_selected_language_reaches_faster_whisper_model(selected_language, expected_code, monkeypatch):
-    calls = []
-
-    class FakeModel:
-        def transcribe(self, audio_path, **kwargs):
-            calls.append((audio_path, kwargs))
-            return iter([SimpleNamespace(text=" unchanged ")]), SimpleNamespace(
-                language=expected_code, language_probability=0.9
-            )
-
-    transcriber = FasterWhisperTranscriber()
-    monkeypatch.setattr(transcriber, "_model_for", lambda _model_name: FakeModel())
-
-    result = transcriber.transcribe("recording.wav", "base", language=selected_language)
-
-    assert result["transcript"] == " unchanged "
-    assert calls == [
-        (
-            "recording.wav",
-            {"beam_size": 5, "task": "transcribe", "vad_filter": True, "language": expected_code},
-        )
-    ]
-
-
-@pytest.mark.parametrize("selected_language", [None, "other"])
-def test_faster_whisper_uses_automatic_detection_without_a_supported_selection(
-    selected_language, monkeypatch
-):
-    calls = []
-
-    class FakeModel:
-        def transcribe(self, audio_path, **kwargs):
-            calls.append((audio_path, kwargs))
-            return iter([SimpleNamespace(text=" detected ")]), SimpleNamespace(
-                language="ta", language_probability=0.9
-            )
-
-    transcriber = FasterWhisperTranscriber()
-    monkeypatch.setattr(transcriber, "_model_for", lambda _model_name: FakeModel())
-
-    transcriber.transcribe("recording.wav", "small", language=selected_language)
-
-    assert calls == [("recording.wav", {"beam_size": 5, "task": "transcribe", "vad_filter": True})]
+    assert result["model"] == "chirp_3"
+    assert transcriber.calls[0][1] == "chirp_3"
+    assert transcriber.path.closed
 
 
 def test_transcribe_upload_forwards_selected_language_to_the_transcriber():
@@ -247,17 +190,30 @@ def test_transcribe_upload_forwards_selected_language_to_the_transcriber():
     transcribe_upload(
         b"dummy-wave-data",
         "audio/wav",
-        "base",
+        "chirp_3",
         transcriber=transcriber,
         language="tamil",
         duration_reader=lambda _path: 1,
     )
 
-    assert transcriber.calls == [(transcriber.path, "base", "tamil")]
+    assert transcriber.calls == [(transcriber.path, "chirp_3", "tamil")]
+
+
+def test_transcribe_upload_accepts_aac_content_type_in_memory():
+    transcriber = StubTranscriber()
+
+    transcribe_upload(
+        b"browser-aac-data",
+        "audio/aac; codecs=mp4a.40.2",
+        "chirp_3",
+        transcriber=transcriber,
+        duration_reader=lambda _path: 1,
+    )
+
+    assert transcriber.path.closed
 
 
 def test_importing_the_app_does_not_load_stt_or_translation_models():
-    assert "faster_whisper" not in sys.modules
     assert "transformers" not in sys.modules
 
 
@@ -278,7 +234,7 @@ def test_transcribe_upload_rejects_empty_invalid_oversized_or_corrupt_audio(
         transcribe_upload(
             audio,
             content_type,
-            "base",
+            "chirp_3",
             transcriber=StubTranscriber(),
             duration_reader=duration_reader,
             maximum_bytes=maximum_bytes,
@@ -289,12 +245,12 @@ def test_transcribe_upload_rejects_empty_invalid_oversized_or_corrupt_audio(
 def test_transcribe_upload_handles_stt_failure_and_empty_transcript():
     with pytest.raises(TranscriptionError, match="model unavailable"):
         transcribe_upload(
-            b"data", "audio/wav", "base", transcriber=StubTranscriber(error=TranscriptionError("model unavailable")),
+            b"data", "audio/wav", "chirp_3", transcriber=StubTranscriber(error=TranscriptionError("model unavailable")),
             duration_reader=lambda _path: 1,
         )
     with pytest.raises(TranscriptionError, match="No speech was transcribed"):
         transcribe_upload(
-            b"data", "audio/wav", "base", transcriber=StubTranscriber(transcript="   "),
+            b"data", "audio/wav", "chirp_3", transcriber=StubTranscriber(transcript="   "),
             duration_reader=lambda _path: 1,
         )
 
@@ -310,7 +266,7 @@ def test_english_voice_preview_is_review_only_and_hands_off_to_typed_draft(tmp_p
             "detected_language": "en",
             "language_probability": 0.98,
             "duration_seconds": 3.0,
-            "model": "base",
+            "model": "chirp_3",
         },
     )
 
@@ -324,7 +280,6 @@ def test_english_voice_preview_is_review_only_and_hands_off_to_typed_draft(tmp_p
             urgent=False,
             language="english",
             input_style="native_script",
-            model="base",
         )
     )
     assert preview["transcript"] == raw
@@ -360,7 +315,7 @@ def test_voice_preview_preserves_native_or_code_mixed_metadata_without_translati
             "detected_language": "ta",
             "language_probability": 0.72,
             "duration_seconds": 4.0,
-            "model": "small",
+            "model": "chirp_3",
         },
     )
     monkeypatch.setattr(main, "get_translation_adapter", lambda: calls.append("called"))
@@ -375,7 +330,6 @@ def test_voice_preview_preserves_native_or_code_mixed_metadata_without_translati
             urgent=False,
             language="tamil",
             input_style="code_mixed",
-            model="small",
         )
     )
     assert preview["transcript"] == transcript
@@ -396,7 +350,7 @@ def test_voice_preview_forwards_resident_language_to_upload_transcription(tmp_pa
             "detected_language": "ta",
             "language_probability": 0.9,
             "duration_seconds": 2.0,
-            "model": "base",
+            "model": "chirp_3",
         }
 
     monkeypatch.setattr(main, "transcribe_upload", fake_transcribe_upload)
@@ -411,7 +365,6 @@ def test_voice_preview_forwards_resident_language_to_upload_transcription(tmp_pa
             urgent=False,
             language="tamil",
             input_style="native_script",
-            model="base",
         )
     )
 
@@ -433,8 +386,7 @@ def test_voice_preview_rejects_declared_urgent_before_transcription(tmp_path, mo
                 urgent=True,
                 language="english",
                 input_style="native_script",
-                model="base",
-            )
+                )
         )
     assert urgent.value.status_code == 409
 

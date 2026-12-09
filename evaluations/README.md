@@ -1,3 +1,5 @@
+> Historical research only: these offline comparison experiments are not part of the SARE application or its supported speech provider. The application uses Google Cloud STT V2.
+
 # Evaluation benchmark
 
 This directory evaluates speech recognition and complaint extraction separately.

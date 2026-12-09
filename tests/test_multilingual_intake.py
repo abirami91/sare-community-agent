@@ -68,13 +68,13 @@ def test_native_script_uses_adapter_preserves_text_and_requires_confirmation(tmp
     assert response["original_text"] == tamil
     assert response["source_language"] == "tamil"
     assert response["input_style"] == "native_script"
-    assert response["translation_status"] == "TRANSLATED_LOCAL_INDIC_TRANS2"
+    assert response["translation_status"] == "TRANSLATED_GOOGLE_CLOUD_NMT"
     assert database.get_all_complaints() == []
 
     retrieved = main.get_complaint_draft(response["draft_id"])
     assert retrieved["original_text"] == tamil
     assert retrieved["english_draft"] == english
-    assert retrieved["translation_provider"] == "local_indictrans2"
+    assert retrieved["translation_provider"] == "google_cloud_translation_v3"
 
     confirmed = main.confirm_complaint_draft(response["draft_id"], main.Confirmation(confirmed=True))
     assert confirmed["description"] == english
@@ -118,7 +118,7 @@ def test_romanized_or_code_mixed_input_requires_manual_english(tmp_path, monkeyp
 
 def test_translation_failure_never_registers_a_complaint(tmp_path, monkeypatch):
     configure_test_db(tmp_path, monkeypatch)
-    translator = StubTranslator(error=TranslationUnavailableError("local model unavailable"))
+    translator = StubTranslator(error=TranslationUnavailableError("translation unavailable"))
     monkeypatch.setattr(main, "get_translation_adapter", lambda: translator)
 
     response = main.create_typed_complaint_intake(
@@ -130,8 +130,8 @@ def test_translation_failure_never_registers_a_complaint(tmp_path, monkeypatch):
     assert response["intake_status"] == "TRANSLATION_FAILED"
     assert response["draft_id"] is None
     assert response["original_text"] == "बी ब्लॉक में पानी नहीं आ रहा है।"
-    assert response["translation_provider"] == "local_indictrans2"
-    assert "local model unavailable" in response["translation_error"]
+    assert response["translation_provider"] == "google_cloud_translation_v3"
+    assert "translation unavailable" in response["translation_error"]
     assert database.get_all_complaints() == []
 
 
@@ -167,5 +167,5 @@ def test_typed_draft_metadata_survives_edit_before_confirmation(tmp_path, monkey
     retrieved = main.get_complaint_draft(created["draft_id"])
     assert retrieved["original_text"] == original
     assert retrieved["english_draft"] == "The lift in C Block is not working."
-    assert retrieved["translation_status"] == "TRANSLATED_LOCAL_INDIC_TRANS2"
+    assert retrieved["translation_status"] == "TRANSLATED_GOOGLE_CLOUD_NMT"
     assert database.get_all_complaints() == []

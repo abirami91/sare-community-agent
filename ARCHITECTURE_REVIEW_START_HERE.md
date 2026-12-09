@@ -3,8 +3,8 @@
 This guide is a reading map only. It does not claim that an architectural
 review has been completed.
 
-1. Read [README.md](README.md) for the resident-confirmation, local-only, and
-   no-delivery boundaries.
+1. Read [README.md](README.md) for the resident-confirmation, mock-by-default
+   translation, and no-delivery boundaries.
 2. Read `app/main.py` for the FastAPI contracts: legacy compatibility, draft
    intake/review/confirmation, voice preview, notification preview, and the
    resident page/static mount.
@@ -13,8 +13,8 @@ review has been completed.
 4. Read `app/followup.py` for the pure 24/48-hour decision rules, then
    `app/followup_worker.py` for explicit dry-run/queue-only orchestration.
 5. Read `app/notifications.py` for deterministic English/Tamil queue snapshots.
-6. Read `app/translation.py` and `app/speech.py` for lazy local model adapters
-   and their review-first error boundaries.
+6. Read `app/translation.py` and `app/speech.py` for the opt-in Google text
+   adapter, local speech adapter, and their review-first error boundaries.
 7. Read `app/static/index.html`, `styles.css`, and `app.js` for the minimal
    resident flow; it must be assessed separately from API authorization and
    privacy because this MVP has neither authentication nor a public deployment.

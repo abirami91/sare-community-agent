@@ -1,8 +1,10 @@
 
-import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
-from IndicTransToolkit import IndicProcessor
+"""Legacy local IndicTrans2 experiment, not used by the FastAPI application.
 
+Production typed translation now uses the opt-in Google Cloud Translation v3
+adapter in ``app.translation``. This script is retained only for historical
+comparison and is never invoked by automated application tests.
+"""
 
 MODEL_PATH = "models/indictrans2-indic-en-dist-200M"
 
@@ -16,6 +18,12 @@ LANGUAGES = {
 
 def load_translation_model():
     """Load the translation model once."""
+
+    # Keep this retained historical experiment from importing heavyweight local
+    # model dependencies during application/test collection.
+    import torch
+    from IndicTransToolkit import IndicProcessor
+    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
     print("Loading IndicTrans2 model...")
 
